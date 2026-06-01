@@ -1,0 +1,42 @@
+import { Router } from 'express';
+import authRoutes from './authRoutes';
+import adminRoutes from './adminRoutes';
+import departmentRoutes from './departmentRoutes';
+import courseRoutes from './courseRoutes';
+import slotRoutes from './slotRoutes';
+import attendanceRoutes from './attendanceRoutes';
+import leaveRoutes from './leaveRoutes';
+import qrRoutes from './qrRoutes';
+import securityRoutes from './securityRoutes';
+import announcementRoutes from './announcementRoutes';
+import notificationRoutes from './notificationRoutes';
+import analyticsRoutes from './analyticsRoutes';
+import reportRoutes from './reportRoutes';
+import searchRoutes from './searchRoutes';
+import mentorRoutes from './mentorRoutes';
+import hodRoutes from './hodRoutes';
+import principalRoutes from './principalRoutes';
+import timetableRoutes from './timetableRoutes';
+
+const router = Router();
+
+router.use('/auth', authRoutes);
+router.use('/admin', adminRoutes);
+router.use('/departments', departmentRoutes);
+router.use('/courses', courseRoutes);
+router.use('/slots', slotRoutes);
+router.use('/attendance', attendanceRoutes);
+router.use('/leaves', leaveRoutes);
+router.use('/qr', qrRoutes);
+router.use('/security', securityRoutes);
+router.use('/announcements', announcementRoutes);
+router.use('/notifications', notificationRoutes);
+router.use('/analytics', analyticsRoutes);
+router.use('/reports', reportRoutes);
+router.use('/search', searchRoutes);
+router.use('/mentor', mentorRoutes);
+router.use('/hod', hodRoutes);
+router.use('/principal', principalRoutes);
+router.use('/timetable', timetableRoutes);
+
+export default router;
