@@ -32,6 +32,13 @@ export interface LeaveRequest {
   status: string;
   isEmergency: boolean;
   documentUrl?: string;
+  course?: {
+    _id: string;
+    courseCode: string;
+    courseName: string;
+    section?: string;
+    facultyId?: { name: string; employeeId?: string };
+  };
   aiReview?: {
     recommendation: string;
     confidenceScore: number;

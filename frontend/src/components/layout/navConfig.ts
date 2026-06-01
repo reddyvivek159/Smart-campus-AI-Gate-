@@ -2,7 +2,7 @@ import { UserRole } from '@/types';
 import {
   LayoutDashboard, BookOpen, Calendar, FileText, QrCode, Bell,
   Users, ClipboardCheck, BarChart3, Shield, ScanLine, Settings,
-  GraduationCap, Megaphone, UserCheck,
+  GraduationCap, Megaphone, UserCheck, UserCircle,
 } from 'lucide-react';
 
 export interface NavItem {
@@ -20,6 +20,7 @@ export const roleNavItems: Record<UserRole, NavItem[]> = {
     { title: 'Courses', href: '/student/courses', icon: BookOpen },
     { title: 'Timetable', href: '/student/timetable', icon: Calendar },
     { title: 'Notifications', href: '/student/notifications', icon: Bell },
+    { title: 'My Profile', href: '/student/profile', icon: UserCircle },
   ],
   faculty: [
     { title: 'Dashboard', href: '/faculty/dashboard', icon: LayoutDashboard },
@@ -30,6 +31,7 @@ export const roleNavItems: Record<UserRole, NavItem[]> = {
     { title: 'Registrations', href: '/faculty/registrations', icon: UserCheck },
     { title: 'Timetable', href: '/faculty/timetable', icon: Calendar },
     { title: 'Notifications', href: '/faculty/notifications', icon: Bell },
+    { title: 'My Profile', href: '/faculty/profile', icon: UserCircle },
   ],
   mentor: [
     { title: 'Dashboard', href: '/mentor/dashboard', icon: LayoutDashboard },
@@ -37,12 +39,14 @@ export const roleNavItems: Record<UserRole, NavItem[]> = {
     { title: 'Leave Approvals', href: '/mentor/leaves', icon: FileText },
     { title: 'Reports', href: '/mentor/reports', icon: BarChart3 },
     { title: 'Notifications', href: '/mentor/notifications', icon: Bell },
+    { title: 'My Profile', href: '/mentor/profile', icon: UserCircle },
   ],
   hod: [
     { title: 'Dashboard', href: '/hod/dashboard', icon: LayoutDashboard },
     { title: 'Analytics', href: '/hod/analytics', icon: BarChart3 },
     { title: 'Faculty', href: '/hod/faculty', icon: Users },
     { title: 'Notifications', href: '/hod/notifications', icon: Bell },
+    { title: 'My Profile', href: '/hod/profile', icon: UserCircle },
   ],
   principal: [
     { title: 'Dashboard', href: '/principal/dashboard', icon: LayoutDashboard },
@@ -51,12 +55,14 @@ export const roleNavItems: Record<UserRole, NavItem[]> = {
     { title: 'Leave Approvals', href: '/principal/leaves', icon: FileText },
     { title: 'Security Logs', href: '/principal/security', icon: Shield },
     { title: 'Notifications', href: '/principal/notifications', icon: Bell },
+    { title: 'My Profile', href: '/principal/profile', icon: UserCircle },
   ],
   security: [
     { title: 'Dashboard', href: '/security/dashboard', icon: LayoutDashboard },
     { title: 'QR Scanner', href: '/security/scanner', icon: ScanLine },
     { title: 'Logs', href: '/security/logs', icon: Shield },
     { title: 'Notifications', href: '/security/notifications', icon: Bell },
+    { title: 'My Profile', href: '/security/profile', icon: UserCircle },
   ],
   admin: [
     { title: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
@@ -65,5 +71,6 @@ export const roleNavItems: Record<UserRole, NavItem[]> = {
     { title: 'Departments', href: '/admin/departments', icon: Settings },
     { title: 'Audit Logs', href: '/admin/audit-logs', icon: UserCheck },
     { title: 'Notifications', href: '/admin/notifications', icon: Bell },
+    { title: 'My Profile', href: '/admin/profile', icon: UserCircle },
   ],
 };

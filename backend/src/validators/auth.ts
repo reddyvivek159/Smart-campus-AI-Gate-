@@ -20,6 +20,8 @@ export const registerStudentValidator = [
   body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
   body('parentEmail').isEmail().normalizeEmail().withMessage('Valid parent email is required'),
   body('parentPhone').trim().notEmpty().withMessage('Parent phone is required'),
+  body('phone').optional().trim().isLength({ min: 10 }).withMessage('Valid mobile number is required'),
+  body('dateOfBirth').optional().isISO8601().withMessage('Valid date of birth is required'),
   body('password').isLength({ min: 8 }).withMessage('Password must be at least 8 characters'),
 ];
 

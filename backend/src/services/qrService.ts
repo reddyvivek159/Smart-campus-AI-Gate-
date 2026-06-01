@@ -2,15 +2,27 @@ import { generateQRToken } from '../utils/jwt';
 import { QRPass, LeaveRequest, Student } from '../models';
 import { Types } from 'mongoose';
 
+export const getLeaveQrExpiry = (toDate: Date): Date => {
+  const expiresAt = new Date(toDate);
+  expiresAt.setHours(23, 59, 59, 999);
+  return expiresAt;
+};
+
+export const isLeaveQrExpired = (toDate: Date): boolean =>
+  getLeaveQrExpiry(toDate).getTime() < Date.now();
+
 export const generateQRPass = async (leaveRequestId: string): Promise<{ pass: typeof QRPass.prototype; qrData: string }> => {
   const leave = await LeaveRequest.findById(leaveRequestId).populate('student');
   if (!leave || leave.status !== 'approved') {
     throw new Error('Leave must be approved to generate QR pass');
   }
 
+  if (isLeaveQrExpired(leave.toDate)) {
+    throw new Error('Leave period has ended');
+  }
+
   const student = leave.student as typeof Student.prototype & { _id: Types.ObjectId };
-  const expiresAt = new Date(leave.toDate);
-  expiresAt.setHours(23, 59, 59, 999);
+  const expiresAt = getLeaveQrExpiry(leave.toDate);
 
   const token = generateQRToken({
     leaveId: leaveRequestId,

@@ -22,6 +22,8 @@ const schema = z.object({
   email: z.string().email().refine((e) => e.endsWith('@saveetha.com') || e.endsWith('@saveetha.ac.in'), 'Must use saveetha email'),
   parentEmail: z.string().email(),
   parentPhone: z.string().min(10),
+  phone: z.string().min(10).optional().or(z.literal('')),
+  dateOfBirth: z.string().optional(),
   password: z.string().min(8),
   confirmPassword: z.string(),
 }).refine((d) => d.password === d.confirmPassword, { message: 'Passwords must match', path: ['confirmPassword'] });
@@ -131,6 +133,14 @@ export default function RegisterPage() {
               <div>
                 <Label>Parent Phone</Label>
                 <Input {...register('parentPhone')} />
+              </div>
+              <div>
+                <Label>Mobile No. (optional)</Label>
+                <Input {...register('phone')} placeholder="Your mobile number" />
+              </div>
+              <div>
+                <Label>Date of Birth (optional)</Label>
+                <Input type="date" {...register('dateOfBirth')} />
               </div>
               <div>
                 <Label>Password</Label>

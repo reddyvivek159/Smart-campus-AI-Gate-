@@ -37,7 +37,7 @@ export const registerStudent = async (req: Request, res: Response): Promise<void
   try {
     const {
       fullName, registerNumber, departmentId, programId, year, semester, section,
-      email, parentEmail, parentPhone, password,
+      email, parentEmail, parentPhone, phone, dateOfBirth, password,
     } = req.body;
 
     if (!validateEmailDomain(email, UserRole.STUDENT)) {
@@ -88,6 +88,8 @@ export const registerStudent = async (req: Request, res: Response): Promise<void
       section,
       parentEmail: parentEmail.toLowerCase(),
       parentPhone,
+      ...(phone ? { phone: String(phone).trim() } : {}),
+      ...(dateOfBirth ? { dateOfBirth: new Date(dateOfBirth) } : {}),
       profilePhoto,
     });
 

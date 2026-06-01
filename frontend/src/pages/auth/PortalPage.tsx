@@ -60,12 +60,12 @@ export default function PortalPage() {
                 <CardTitle className="text-lg">{title}</CardTitle>
                 <CardDescription>{description}</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-2">
-                <Link to={`/login/${role}`}>
+              <CardContent className="flex flex-col gap-5">
+                <Link to={`/login/${role}`} className="block">
                   <Button className="w-full" size="sm">Login</Button>
                 </Link>
                 {canRegister && (
-                  <Link to={role === 'student' ? '/register' : `/register/${role}`}>
+                  <Link to={role === 'student' ? '/register' : `/register/${role}`} className="block">
                     <Button className="w-full" size="sm" variant="outline">Register</Button>
                   </Link>
                 )}

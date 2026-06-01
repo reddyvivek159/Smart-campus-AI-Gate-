@@ -3,6 +3,7 @@ import { LeaveStatus, LeaveType } from '../types';
 
 export interface ILeaveRequest extends Document {
   student: Types.ObjectId;
+  course: Types.ObjectId;
   leaveType: LeaveType;
   reason: string;
   fromDate: Date;
@@ -28,6 +29,7 @@ export interface ILeaveRequest extends Document {
 const leaveRequestSchema = new Schema<ILeaveRequest>(
   {
     student: { type: Schema.Types.ObjectId, ref: 'Student', required: true },
+    course: { type: Schema.Types.ObjectId, ref: 'Course', required: true },
     leaveType: { type: String, enum: Object.values(LeaveType), required: true },
     reason: { type: String, required: true },
     fromDate: { type: Date, required: true },

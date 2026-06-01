@@ -2,12 +2,22 @@ import { useQuery } from '@tanstack/react-query';
 import { attendanceService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getAttendanceColor } from '@/lib/utils';
+import { getApiErrorMessage } from '@/lib/apiError';
 
 export default function StudentAttendancePage() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
     queryKey: ['my-attendance'],
-    queryFn: () => attendanceService.getMyAttendance().then((r) => r.data),
+    queryFn: async () => {
+      const res = await attendanceService.getMyAttendance();
+      const body = res.data as { success?: boolean; message?: string };
+      if (body?.success === false) {
+        throw new Error(body.message || 'Failed to load attendance');
+      }
+      return body;
+    },
     refetchOnWindowFocus: true,
+    refetchOnMount: 'always',
+    refetchInterval: 30_000,
   });
 
   const summary = data?.summary;
@@ -15,7 +25,23 @@ export default function StudentAttendancePage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">My Attendance</h1>
-      {isLoading ? <p>Loading...</p> : (
+      {isFetching && !isLoading && (
+        <p className="text-xs text-muted-foreground">Refreshing…</p>
+      )}
+      {isError ? (
+        <Card>
+          <CardContent className="pt-6 space-y-3">
+            <p className="text-sm text-red-600">{getApiErrorMessage(error)}</p>
+            <button
+              type="button"
+              className="text-sm text-sky-600 underline"
+              onClick={() => refetch()}
+            >
+              Try again
+            </button>
+          </CardContent>
+        </Card>
+      ) : isLoading ? <p>Loading...</p> : (
         <>
           <Card>
             <CardHeader><CardTitle>Overall</CardTitle></CardHeader>

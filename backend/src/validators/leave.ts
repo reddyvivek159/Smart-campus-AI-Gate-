@@ -14,6 +14,7 @@ const parseBoolean = (value: unknown): boolean => {
 };
 
 export const createLeaveValidator = [
+  body('courseId').isMongoId().withMessage('Valid course is required'),
   body('leaveType')
     .isIn(Object.values(LeaveType))
     .withMessage('Valid leave type is required'),

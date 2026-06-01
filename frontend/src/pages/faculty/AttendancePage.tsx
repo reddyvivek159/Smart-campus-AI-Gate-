@@ -12,9 +12,9 @@ import { cn } from '@/lib/utils';
 
 type AttendanceStatus = 'present' | 'absent';
 
-function resolveStudentId(student: { _id?: string } | string): string {
+function resolveStudentId(student: { _id?: string; id?: string } | string): string {
   if (typeof student === 'string') return student;
-  return student._id ?? '';
+  return student._id ?? student.id ?? '';
 }
 
 export default function FacultyAttendancePage() {

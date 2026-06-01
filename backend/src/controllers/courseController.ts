@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { Course, Faculty, Department, Program } from '../models';
+import { Course, Faculty, Department, Program, Registration } from '../models';
 import { UserRole } from '../types';
-import { getFacultyProfile } from '../utils/profileHelpers';
+import { getFacultyProfile, getStudentProfile } from '../utils/profileHelpers';
 import { logAudit } from '../middlewares/auditLog';
 
 export const getCourses = async (req: Request, res: Response): Promise<void> => {
@@ -32,6 +32,28 @@ export const getMyCourses = async (req: Request, res: Response): Promise<void> =
       res.json({ success: true, courses });
       return;
     }
+
+    if (req.user?.role === UserRole.STUDENT) {
+      const student = await getStudentProfile(req.user.userId);
+      if (!student) {
+        res.status(404).json({ success: false, message: 'Student profile not found' });
+        return;
+      }
+      const registrations = await Registration.find({
+        student: student._id,
+        status: 'approved',
+      }).populate({
+        path: 'course',
+        match: { isActive: true },
+        populate: [{ path: 'department' }, { path: 'program' }, { path: 'facultyId', select: 'name employeeId' }],
+      });
+      const courses = registrations
+        .map((r) => r.course)
+        .filter((c): c is NonNullable<typeof c> => c != null);
+      res.json({ success: true, courses });
+      return;
+    }
+
     res.json({ success: true, courses: [] });
   } catch {
     res.status(500).json({ success: false, message: 'Failed to fetch courses' });

@@ -3,23 +3,31 @@ import { leaveService, qrService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { formatDate } from '@/lib/utils';
+import { formatDate, isLeaveQrActive } from '@/lib/utils';
 
 export default function StudentQrPassPage() {
   const { data: leaves } = useQuery({
     queryKey: ['my-leaves-approved'],
     queryFn: () => leaveService.getMyLeaves().then((r) => r.data),
+    refetchInterval: 60_000,
   });
 
-  const approved = (leaves?.leaves ?? []).filter((l: { status: string }) => l.status === 'approved');
+  const activePasses = (leaves?.leaves ?? []).filter(
+    (l: { status: string; toDate: string }) =>
+      l.status === 'approved' && isLeaveQrActive(l.toDate)
+  );
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">QR Permission Pass</h1>
-      {approved.length === 0 ? (
-        <Card><CardContent className="pt-6 text-muted-foreground">No approved leaves with QR pass yet.</CardContent></Card>
+      {activePasses.length === 0 ? (
+        <Card>
+          <CardContent className="pt-6 text-muted-foreground">
+            No active QR passes. Approved leaves show here until the leave end date passes.
+          </CardContent>
+        </Card>
       ) : (
-        approved.map((leave: { _id: string; leaveType: string; fromDate: string; toDate: string; reason: string }) => (
+        activePasses.map((leave: { _id: string; leaveType: string; fromDate: string; toDate: string; reason: string }) => (
           <PassCard key={leave._id} leaveId={leave._id} leave={leave} />
         ))
       )}

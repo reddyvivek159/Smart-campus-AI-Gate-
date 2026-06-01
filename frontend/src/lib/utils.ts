@@ -19,6 +19,13 @@ export function formatDate(date: string | Date): string {
   });
 }
 
+/** Matches backend QR expiry: valid through end of leave toDate (23:59:59.999). */
+export function isLeaveQrActive(toDate: string | Date): boolean {
+  const end = new Date(toDate);
+  end.setHours(23, 59, 59, 999);
+  return end.getTime() >= Date.now();
+}
+
 export function getRoleLabel(role: string): string {
   const labels: Record<string, string> = {
     student: 'Student',

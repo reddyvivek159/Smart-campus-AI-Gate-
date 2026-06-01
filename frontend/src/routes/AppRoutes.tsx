@@ -47,6 +47,7 @@ import AdminAuditLogsPage from '@/pages/admin/AuditLogsPage';
 import AdminMentorAssignmentsPage from '@/pages/admin/MentorAssignmentsPage';
 
 import TimetablePage from '@/pages/shared/TimetablePage';
+import MyProfilePage from '@/pages/shared/MyProfilePage';
 import { PlaceholderPage } from '@/components/PlaceholderPage';
 
 export function AppRoutes() {
@@ -69,6 +70,7 @@ export function AppRoutes() {
         <Route path="courses" element={<StudentCoursesPage />} />
         <Route path="timetable" element={<TimetablePage />} />
         <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="profile" element={<MyProfilePage />} />
       </Route>
 
       <Route path="/faculty" element={<ProtectedRoute allowedRoles={['faculty']}><DashboardLayout /></ProtectedRoute>}>
@@ -81,6 +83,7 @@ export function AppRoutes() {
         <Route path="registrations" element={<FacultyRegistrationsPage />} />
         <Route path="timetable" element={<TimetablePage />} />
         <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="profile" element={<MyProfilePage />} />
       </Route>
 
       <Route path="/mentor" element={<ProtectedRoute allowedRoles={['mentor']}><DashboardLayout /></ProtectedRoute>}>
@@ -90,6 +93,7 @@ export function AppRoutes() {
         <Route path="leaves" element={<MentorLeaveApprovalsPage />} />
         <Route path="reports" element={<PlaceholderPage title="Reports" description="Use dashboard stats; detailed PDF export coming soon." />} />
         <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="profile" element={<MyProfilePage />} />
       </Route>
 
       <Route path="/hod" element={<ProtectedRoute allowedRoles={['hod']}><DashboardLayout /></ProtectedRoute>}>
@@ -98,6 +102,7 @@ export function AppRoutes() {
         <Route path="analytics" element={<HodAnalyticsPage />} />
         <Route path="faculty" element={<HodAnalyticsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="profile" element={<MyProfilePage />} />
       </Route>
 
       <Route path="/principal" element={<ProtectedRoute allowedRoles={['principal']}><DashboardLayout /></ProtectedRoute>}>
@@ -108,6 +113,7 @@ export function AppRoutes() {
         <Route path="leaves" element={<PrincipalLeaveApprovalsPage />} />
         <Route path="security" element={<PrincipalSecurityLogsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="profile" element={<MyProfilePage />} />
       </Route>
 
       <Route path="/security" element={<ProtectedRoute allowedRoles={['security']}><DashboardLayout /></ProtectedRoute>}>
@@ -116,6 +122,7 @@ export function AppRoutes() {
         <Route path="scanner" element={<QRScannerPage />} />
         <Route path="logs" element={<SecurityLogsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="profile" element={<MyProfilePage />} />
       </Route>
 
       <Route path="/admin" element={<ProtectedRoute allowedRoles={['admin']}><DashboardLayout /></ProtectedRoute>}>
@@ -126,6 +133,7 @@ export function AppRoutes() {
         <Route path="departments" element={<AdminDepartmentsPage />} />
         <Route path="audit-logs" element={<AdminAuditLogsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="profile" element={<MyProfilePage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

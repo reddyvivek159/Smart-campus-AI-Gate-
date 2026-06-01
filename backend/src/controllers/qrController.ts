@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { LeaveRequest, QRPass, Student } from '../models';
 import { LeaveStatus } from '../types';
 import { getStudentProfile } from '../utils/profileHelpers';
-import { generateQRPass, validateQRPass } from '../services/qrService';
+import { generateQRPass, isLeaveQrExpired, validateQRPass } from '../services/qrService';
 
 export const getQRPass = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -12,6 +12,11 @@ export const getQRPass = async (req: Request, res: Response): Promise<void> => {
     });
     if (!leave || leave.status !== LeaveStatus.APPROVED) {
       res.status(400).json({ success: false, message: 'Leave not approved' });
+      return;
+    }
+
+    if (isLeaveQrExpired(leave.toDate)) {
+      res.status(400).json({ success: false, message: 'Leave period has ended' });
       return;
     }
 

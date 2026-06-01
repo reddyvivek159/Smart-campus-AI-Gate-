@@ -11,6 +11,8 @@ export interface IStudent extends Document {
   section: string;
   parentEmail: string;
   parentPhone: string;
+  phone?: string;
+  dateOfBirth?: Date;
   profilePhoto?: string;
   mentorId?: Types.ObjectId;
   attendancePercentage: number;
@@ -30,6 +32,8 @@ const studentSchema = new Schema<IStudent>(
     section: { type: String, required: true, trim: true },
     parentEmail: { type: String, required: true, lowercase: true, trim: true },
     parentPhone: { type: String, required: true, trim: true },
+    phone: { type: String, trim: true },
+    dateOfBirth: { type: Date },
     profilePhoto: { type: String },
     mentorId: { type: Schema.Types.ObjectId, ref: 'Mentor' },
     attendancePercentage: { type: Number, default: 100 },

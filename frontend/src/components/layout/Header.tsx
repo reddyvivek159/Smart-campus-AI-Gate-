@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import { authService } from '@/services';
 import { Button } from '@/components/ui/button';
@@ -36,12 +36,15 @@ export function Header({ onMenuClick }: HeaderProps) {
       </div>
       <div className="flex items-center gap-2 ml-auto">
         <NotificationBell />
-        <div className="hidden sm:flex flex-col items-end mr-2">
+        <Link
+          to={`/${user?.role}/profile`}
+          className="hidden sm:flex flex-col items-end mr-2 hover:opacity-80"
+        >
           <span className="text-sm font-medium">
             {user?.profile?.fullName || user?.profile?.name || user?.email}
           </span>
           <span className="text-xs text-muted-foreground">{user?.role && getRoleLabel(user.role)}</span>
-        </div>
+        </Link>
         <Button variant="ghost" size="icon" onClick={handleLogout}>
           <LogOut className="h-5 w-5" />
         </Button>

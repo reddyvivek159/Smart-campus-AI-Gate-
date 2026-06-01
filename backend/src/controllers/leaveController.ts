@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import {
-  LeaveRequest, Student, Faculty, Mentor, Principal, AIReview, User,
+  LeaveRequest, Student, Faculty, Mentor, Principal, AIReview, User, Course, Registration,
 } from '../models';
 import {
   LeaveStatus, UserRole, AIRecommendation, NotificationCategory,
@@ -15,7 +15,36 @@ import { sendParentLeaveNotification, sendLeaveApprovalEmail } from '../services
 import { generateQRPass } from '../services/qrService';
 import { logAudit } from '../middlewares/auditLog';
 
-const populateLeave = { path: 'student', populate: ['department', 'program'] };
+const populateLeave = [
+  { path: 'student', populate: ['department', 'program'] },
+  { path: 'course', select: 'courseCode courseName section facultyId', populate: { path: 'facultyId', select: 'name employeeId' } },
+];
+
+const notifyUser = async (
+  userId: string,
+  title: string,
+  message: string,
+  link?: string
+): Promise<void> => {
+  await createNotification({
+    userId,
+    title,
+    message,
+    category: NotificationCategory.LEAVE,
+    link,
+  });
+};
+
+const tryFinalizeLeave = async (
+  leave: typeof LeaveRequest.prototype,
+  req: Request
+): Promise<{ pass: unknown; qrData: string } | null> => {
+  if (leave.status === LeaveStatus.APPROVED) return null;
+  if (!leave.facultyApproved) return null;
+  if (!leave.mentorApproved && !leave.principalApproved) return null;
+  const result = await finalizeLeave(leave, req);
+  return result ?? null;
+};
 
 export const submitLeave = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -49,8 +78,29 @@ export const submitLeave = async (req: Request, res: Response): Promise<void> =>
       return;
     }
 
+    const courseId = req.body.courseId as string;
+    const enrollment = await Registration.findOne({
+      student: student._id,
+      course: courseId,
+      status: 'approved',
+    });
+    if (!enrollment) {
+      res.status(400).json({
+        success: false,
+        message: 'You must be approved for this course before applying for leave',
+      });
+      return;
+    }
+
+    const course = await Course.findById(courseId).populate('facultyId');
+    if (!course || !course.isActive) {
+      res.status(400).json({ success: false, message: 'Invalid or inactive course' });
+      return;
+    }
+
     const leave = await LeaveRequest.create({
       student: student._id,
+      course: course._id,
       leaveType: req.body.leaveType,
       reason: req.body.reason,
       fromDate,
@@ -85,6 +135,16 @@ export const submitLeave = async (req: Request, res: Response): Promise<void> =>
     leave.aiReviewId = review._id;
     leave.status = LeaveStatus.UNDER_REVIEW;
     await leave.save();
+
+    const courseFaculty = await Faculty.findById(course.facultyId);
+    if (courseFaculty?.userId) {
+      await notifyUser(
+        courseFaculty.userId.toString(),
+        'New leave request',
+        `${student.fullName} (${student.registerNumber}) applied for ${leave.leaveType} leave in ${course.courseCode}.`,
+        '/faculty/leaves'
+      );
+    }
 
     res.status(201).json({
       success: true,
@@ -123,6 +183,17 @@ export const getLeaves = async (req: Request, res: Response): Promise<void> => {
     if (req.user?.role === UserRole.STUDENT) {
       const student = await getStudentProfile(req.user.userId);
       if (student) filter.student = student._id;
+    }
+
+    if (req.user?.role === UserRole.FACULTY) {
+      const faculty = await getFacultyProfile(req.user.userId);
+      if (!faculty) {
+        res.status(404).json({ success: false, message: 'Faculty not found' });
+        return;
+      }
+      const courseIds = await Course.find({ facultyId: faculty._id }).distinct('_id');
+      filter.course = { $in: courseIds };
+      filter.status = { $in: [LeaveStatus.PENDING, LeaveStatus.UNDER_REVIEW] };
     }
 
     const leaves = await LeaveRequest.find(filter)
@@ -169,9 +240,20 @@ const notifyStudent = async (studentId: string, title: string, message: string) 
 export const facultyApproveLeave = async (req: Request, res: Response): Promise<void> => {
   try {
     const faculty = await getFacultyProfile(req.user!.userId);
-    const leave = await LeaveRequest.findById(req.params.id).populate('student');
+    const leave = await LeaveRequest.findById(req.params.id).populate('student').populate('course');
     if (!leave || !faculty) {
       res.status(404).json({ success: false, message: 'Not found' });
+      return;
+    }
+
+    const course = await Course.findById(leave.course);
+    if (!course || course.facultyId.toString() !== faculty._id.toString()) {
+      res.status(403).json({ success: false, message: 'Not the faculty for this course' });
+      return;
+    }
+
+    if (![LeaveStatus.PENDING, LeaveStatus.UNDER_REVIEW].includes(leave.status as LeaveStatus)) {
+      res.status(400).json({ success: false, message: 'Leave is not awaiting faculty approval' });
       return;
     }
 
@@ -180,10 +262,41 @@ export const facultyApproveLeave = async (req: Request, res: Response): Promise<
     leave.status = LeaveStatus.FACULTY_APPROVED;
     await leave.save();
 
-    await notifyStudent(leave.student._id.toString(), 'Leave Update', 'Faculty approved your leave');
+    const student = leave.student as typeof Student.prototype;
+    await notifyStudent(
+      student._id.toString(),
+      'Leave Update',
+      `Course faculty approved your leave for ${course.courseCode}. Awaiting mentor or principal approval.`
+    );
+
+    if (student.mentorId) {
+      const mentor = await Mentor.findById(student.mentorId);
+      if (mentor?.userId) {
+        await notifyUser(
+          mentor.userId.toString(),
+          'Leave awaiting your approval',
+          `${student.fullName} needs mentor approval for ${course.courseCode} leave.`,
+          '/mentor/leaves'
+        );
+      }
+    }
+
+    const principals = await Principal.find();
+    await Promise.all(
+      principals.map((p) =>
+        notifyUser(
+          p.userId.toString(),
+          'Leave awaiting your approval',
+          `${student.fullName} needs principal approval for ${course.courseCode} leave.`,
+          '/principal/leaves'
+        )
+      )
+    );
+
     await logAudit(req, 'Faculty approved leave', 'leave', leave._id.toString());
 
-    res.json({ success: true, message: 'Faculty approval recorded', leave });
+    const updated = await LeaveRequest.findById(leave._id).populate(populateLeave).populate('aiReviewId');
+    res.json({ success: true, message: 'Faculty approval recorded — sent to mentor and principal', leave: updated });
   } catch {
     res.status(500).json({ success: false, message: 'Approval failed' });
   }
@@ -234,13 +347,29 @@ export const mentorApproveLeave = async (req: Request, res: Response): Promise<v
       res.status(400).json({ success: false, message: 'Faculty approval required first' });
       return;
     }
+    if (leave.status === LeaveStatus.APPROVED) {
+      res.status(400).json({ success: false, message: 'Leave already approved' });
+      return;
+    }
+    if (!mentor.assignedStudents.some((id) => id.toString() === leave.student.toString())) {
+      res.status(403).json({ success: false, message: 'Student is not assigned to you' });
+      return;
+    }
 
     leave.mentorApproved = true;
     leave.mentorApprovedBy = mentor._id;
-    leave.status = LeaveStatus.MENTOR_APPROVED;
-    await finalizeLeave(leave, req);
+    await leave.save();
+
+    const finalized = await tryFinalizeLeave(leave, req);
     await logAudit(req, 'Mentor approved leave', 'leave', leave._id.toString());
-    res.json({ success: true, message: 'Leave fully approved', leave });
+
+    const updated = await LeaveRequest.findById(leave._id).populate(populateLeave).populate('aiReviewId');
+    res.json({
+      success: true,
+      message: finalized ? 'Leave fully approved — QR pass generated' : 'Mentor approval recorded',
+      leave: updated,
+      qrGenerated: !!finalized,
+    });
   } catch (error) {
     console.error('mentorApprove:', error);
     res.status(500).json({ success: false, message: 'Approval failed' });
@@ -259,13 +388,25 @@ export const principalApproveLeave = async (req: Request, res: Response): Promis
       res.status(400).json({ success: false, message: 'Faculty approval required first' });
       return;
     }
+    if (leave.status === LeaveStatus.APPROVED) {
+      res.status(400).json({ success: false, message: 'Leave already approved' });
+      return;
+    }
 
     leave.principalApproved = true;
     leave.principalApprovedBy = principal._id;
-    leave.status = LeaveStatus.PRINCIPAL_APPROVED;
-    await finalizeLeave(leave, req);
+    await leave.save();
+
+    const finalized = await tryFinalizeLeave(leave, req);
     await logAudit(req, 'Principal approved leave', 'leave', leave._id.toString());
-    res.json({ success: true, message: 'Leave fully approved', leave });
+
+    const updated = await LeaveRequest.findById(leave._id).populate(populateLeave).populate('aiReviewId');
+    res.json({
+      success: true,
+      message: finalized ? 'Leave fully approved — QR pass generated' : 'Principal approval recorded',
+      leave: updated,
+      qrGenerated: !!finalized,
+    });
   } catch (error) {
     console.error('principalApprove:', error);
     res.status(500).json({ success: false, message: 'Approval failed' });
@@ -281,6 +422,33 @@ export const rejectLeave = async (req: Request, res: Response): Promise<void> =>
       res.status(404).json({ success: false, message: 'Leave not found' });
       return;
     }
+
+    if (req.user?.role === UserRole.FACULTY) {
+      const faculty = await getFacultyProfile(req.user.userId);
+      const course = await Course.findById(leave.course);
+      if (!faculty || !course || course.facultyId.toString() !== faculty._id.toString()) {
+        res.status(403).json({ success: false, message: 'Not authorized to reject this leave' });
+        return;
+      }
+    }
+
+    if (req.user?.role === UserRole.MENTOR) {
+      const mentor = await getMentorProfile(req.user.userId);
+      if (!mentor || !mentor.assignedStudents.some((id) => id.toString() === leave.student.toString())) {
+        res.status(403).json({ success: false, message: 'Not authorized to reject this leave' });
+        return;
+      }
+      if (!leave.facultyApproved) {
+        res.status(400).json({ success: false, message: 'Faculty approval required first' });
+        return;
+      }
+    }
+
+    if (leave.status === LeaveStatus.APPROVED) {
+      res.status(400).json({ success: false, message: 'Cannot reject an approved leave' });
+      return;
+    }
+
     leave.status = LeaveStatus.REJECTED;
     leave.rejectionReason = rejectReason;
     leave.rejectedBy = req.user?.userId as unknown as typeof leave.rejectedBy;

@@ -127,7 +127,11 @@ export function RoleLeaveApprovals({ role, title }: { role: ApprovalRole; title:
   const actionable = statusForRole[role];
 
   const approveLabel =
-    role === 'faculty' ? 'Faculty Approve' : role === 'mentor' ? 'Mentor Approve (Final)' : 'Principal Approve (Final)';
+    role === 'faculty'
+      ? 'Approve (send to mentor / principal)'
+      : role === 'mentor'
+        ? 'Mentor Approve (generates QR)'
+        : 'Principal Approve (generates QR)';
 
   return (
     <div className="space-y-6">
@@ -160,6 +164,11 @@ export function RoleLeaveApprovals({ role, title }: { role: ApprovalRole; title:
                         <p className="text-sm capitalize">
                           {leave.leaveType} • {formatDate(leave.fromDate)} – {formatDate(leave.toDate)}
                         </p>
+                        {leave.course && (
+                          <p className="text-sm text-muted-foreground">
+                            Course: {leave.course.courseCode} — {leave.course.courseName}
+                          </p>
+                        )}
                         <p className="text-sm mt-1">{leave.reason}</p>
                       </div>
                       <Badge

@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import mongoose from 'mongoose';
 import {
   AttendanceSession, AttendanceRecord, Course, Student, Faculty, Registration,
 } from '../models';
@@ -7,8 +8,30 @@ import { getFacultyProfile, getStudentProfile } from '../utils/profileHelpers';
 import { calculateAttendancePercentage, getAttendanceColor } from '../utils/helpers';
 import { createNotification } from '../services/notificationService';
 
+/** Faculty UI may send Student._id; normalize in case a User._id was sent. */
+const resolveStudentObjectId = async (studentId: string): Promise<mongoose.Types.ObjectId> => {
+  if (!mongoose.Types.ObjectId.isValid(studentId)) {
+    throw new Error('Invalid student ID');
+  }
+  const oid = new mongoose.Types.ObjectId(studentId);
+  const byStudent = await Student.findById(oid).select('_id');
+  if (byStudent) return byStudent._id as mongoose.Types.ObjectId;
+  const byUser = await Student.findOne({ userId: oid }).select('_id');
+  if (byUser) return byUser._id as mongoose.Types.ObjectId;
+  return oid;
+};
+
+const recordCourseId = (course: unknown): string | null => {
+  if (!course) return null;
+  if (typeof course === 'object' && course !== null && '_id' in course) {
+    return String((course as { _id: unknown })._id);
+  }
+  return String(course);
+};
+
 const recalculateStudentAttendance = async (studentId: string): Promise<number> => {
-  const records = await AttendanceRecord.find({ student: studentId });
+  const studentOid = new mongoose.Types.ObjectId(studentId);
+  const records = await AttendanceRecord.find({ student: studentOid });
   const present = records.filter((r) => r.status === AttendanceStatus.PRESENT).length;
   const leave = records.filter((r) => r.status === AttendanceStatus.LEAVE).length;
   const total = records.length;
@@ -91,11 +114,13 @@ export const markAttendance = async (req: Request, res: Response): Promise<void>
       return;
     }
 
+    const studentOid = await resolveStudentObjectId(studentId);
+
     const record = await AttendanceRecord.findOneAndUpdate(
-      { session: session._id, student: studentId },
+      { session: session._id, student: studentOid },
       {
         session: session._id,
-        student: studentId,
+        student: studentOid,
         course: session.course,
         status,
         markedBy: faculty._id,
@@ -104,7 +129,7 @@ export const markAttendance = async (req: Request, res: Response): Promise<void>
       { upsert: true, new: true }
     );
 
-    await notifyStudentAttendance(studentId, status, session.sessionNumber);
+    await notifyStudentAttendance(studentOid.toString(), status, session.sessionNumber);
 
     res.json({ success: true, record });
   } catch {
@@ -124,19 +149,21 @@ export const bulkMarkAttendance = async (req: Request, res: Response): Promise<v
 
     const items = records as { studentId: string; status: AttendanceStatus }[];
     for (const item of items) {
+      if (!item.studentId) continue;
       const status = item.status || defaultStatus || AttendanceStatus.ABSENT;
+      const studentOid = await resolveStudentObjectId(item.studentId);
       await AttendanceRecord.findOneAndUpdate(
-        { session: session._id, student: item.studentId },
+        { session: session._id, student: studentOid },
         {
           session: session._id,
-          student: item.studentId,
+          student: studentOid,
           course: session.course,
           status,
           markedBy: faculty._id,
         },
         { upsert: true }
       );
-      await notifyStudentAttendance(item.studentId, status, session.sessionNumber);
+      await notifyStudentAttendance(studentOid.toString(), status, session.sessionNumber);
     }
 
     res.json({ success: true, message: 'Bulk attendance saved' });
@@ -160,19 +187,22 @@ export const getStudentAttendance = async (req: Request, res: Response): Promise
 };
 
 const buildStudentAttendanceResponse = async (res: Response, studentId: string): Promise<void> => {
-  const records = await AttendanceRecord.find({ student: studentId })
-    .populate('session course');
+  const studentOid = new mongoose.Types.ObjectId(studentId);
+  const records = await AttendanceRecord.find({ student: studentOid })
+    .populate({ path: 'session', select: 'sessionDate sessionNumber topic course' })
+    .populate({ path: 'course', select: 'courseCode courseName' })
+    .sort({ createdAt: -1 });
 
   const present = records.filter((r) => r.status === AttendanceStatus.PRESENT).length;
   const absent = records.filter((r) => r.status === AttendanceStatus.ABSENT).length;
   const leave = records.filter((r) => r.status === AttendanceStatus.LEAVE).length;
   const total = records.length;
-  const percentage = calculateAttendancePercentage(present, total, leave);
+  const percentage = total === 0 ? 0 : calculateAttendancePercentage(present, total, leave);
 
-  await Student.findByIdAndUpdate(studentId, { attendancePercentage: percentage });
+  await Student.findByIdAndUpdate(studentOid, { attendancePercentage: percentage });
 
-  const courseIds = [...new Set(records.map((r) => r.course.toString()))];
-  const courses = await Course.find({ _id: { $in: courseIds } });
+  const courseIds = [...new Set(records.map((r) => recordCourseId(r.course)).filter(Boolean))] as string[];
+  const courses = courseIds.length > 0 ? await Course.find({ _id: { $in: courseIds } }) : [];
 
   res.json({
     success: true,
@@ -200,20 +230,32 @@ export const getCourseAttendanceSummary = async (req: Request, res: Response): P
     const courseId = req.params.courseId;
     const sessions = await AttendanceSession.find({ course: courseId });
     const registrations = await Registration.find({ course: courseId, status: 'approved' })
-      .populate('student');
-
-    const students = registrations.map((r) => r.student);
+      .populate('student', 'fullName registerNumber userId');
 
     const summary = await Promise.all(
-      students.map(async (student) => {
-        const sid = (student as typeof Student.prototype)._id;
-        const records = await AttendanceRecord.find({ student: sid, course: courseId });
-        const present = records.filter((r) => r.status === AttendanceStatus.PRESENT).length;
-        const total = records.length;
-        const leave = records.filter((r) => r.status === AttendanceStatus.LEAVE).length;
-        const pct = calculateAttendancePercentage(present, total, leave);
-        return { student, present, absent: records.filter((r) => r.status === AttendanceStatus.ABSENT).length, leave, total, percentage: pct };
-      })
+      registrations
+        .filter((reg) => reg.student && typeof reg.student === 'object' && 'fullName' in reg.student)
+        .map(async (reg) => {
+          const student = reg.student as unknown as InstanceType<typeof Student>;
+          const sid = student._id;
+          const records = await AttendanceRecord.find({ student: sid, course: courseId });
+          const present = records.filter((r) => r.status === AttendanceStatus.PRESENT).length;
+          const total = records.length;
+          const leave = records.filter((r) => r.status === AttendanceStatus.LEAVE).length;
+          const pct = total === 0 ? 0 : calculateAttendancePercentage(present, total, leave);
+          return {
+            student: {
+              _id: sid.toString(),
+              fullName: student.fullName,
+              registerNumber: student.registerNumber,
+            },
+            present,
+            absent: records.filter((r) => r.status === AttendanceStatus.ABSENT).length,
+            leave,
+            total,
+            percentage: pct,
+          };
+        })
     );
 
     res.json({ success: true, sessions, summary });

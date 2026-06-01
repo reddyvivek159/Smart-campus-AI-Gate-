@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { leaveService } from '@/services';
+import { leaveService, courseService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,6 +14,7 @@ import { LeaveRequest } from '@/types';
 import { Brain, FileText } from 'lucide-react';
 
 const defaultForm = {
+  courseId: '',
   leaveType: 'medical',
   reason: '',
   fromDate: '',
@@ -36,13 +37,23 @@ export default function StudentLeavePage() {
     refetchOnWindowFocus: true,
   });
 
+  const { data: coursesData } = useQuery({
+    queryKey: ['my-enrolled-courses'],
+    queryFn: () => courseService.getMyCourses().then((r) => r.data),
+  });
+
+  const enrolledCourses: { _id: string; courseCode: string; courseName: string; section?: string }[] =
+    coursesData?.courses ?? [];
+
   const submitMutation = useMutation({
     mutationFn: () => {
+      if (!form.courseId) return Promise.reject(new Error('Please select a course'));
       if (!form.reason.trim()) return Promise.reject(new Error('Reason is required'));
       if (!form.fromDate || !form.toDate) return Promise.reject(new Error('From and to dates are required'));
       if (form.toDate < form.fromDate) return Promise.reject(new Error('To date must be on or after from date'));
 
       const fd = new FormData();
+      fd.append('courseId', form.courseId);
       fd.append('leaveType', form.leaveType);
       fd.append('reason', form.reason.trim());
       fd.append('fromDate', form.fromDate);
@@ -53,10 +64,10 @@ export default function StudentLeavePage() {
     },
     onSuccess: () => {
       setFormError(null);
-      setFormSuccess('Leave submitted successfully. AI review completed — awaiting faculty approval.');
+      setFormSuccess('Leave submitted. Sent to your course faculty for approval.');
       showNotificationPopup(
         'Leave submitted',
-        'Your leave request was submitted and is awaiting faculty approval.'
+        'Your leave was sent to the course faculty. After they approve, your mentor or principal can finalize it.'
       );
       queryClient.invalidateQueries({ queryKey: ['my-leaves'] });
       setShowForm(false);
@@ -91,6 +102,26 @@ export default function StudentLeavePage() {
         <Card>
           <CardHeader><CardTitle>Submit Leave Request</CardTitle></CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="md:col-span-2">
+              <Label>Course</Label>
+              <Select
+                value={form.courseId}
+                onChange={(e) => setForm({ ...form, courseId: e.target.value })}
+              >
+                <option value="">Select enrolled course</option>
+                {enrolledCourses.map((c) => (
+                  <option key={c._id} value={c._id}>
+                    {c.courseCode} — {c.courseName}
+                    {c.section ? ` (${c.section})` : ''}
+                  </option>
+                ))}
+              </Select>
+              {enrolledCourses.length === 0 && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  No approved course registrations. Register for a course first.
+                </p>
+              )}
+            </div>
             <div>
               <Label>Leave Type</Label>
               <Select value={form.leaveType} onChange={(e) => setForm({ ...form, leaveType: e.target.value })}>
@@ -160,6 +191,11 @@ export default function StudentLeavePage() {
                           {leave.status.replace(/_/g, ' ')}
                         </Badge>
                       </div>
+                      {leave.course && (
+                        <p className="text-sm text-muted-foreground mt-1">
+                          {leave.course.courseCode} — {leave.course.courseName}
+                        </p>
+                      )}
                       <p className="text-sm text-muted-foreground mt-1">{formatDate(leave.fromDate)} - {formatDate(leave.toDate)}</p>
                       <p className="text-sm mt-2">{leave.reason}</p>
                     </div>
