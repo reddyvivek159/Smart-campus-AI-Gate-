@@ -217,8 +217,8 @@ def build_dashboard(wb, data, sheet_row_counts):
     notes = [
         f"Project: {data.get('project', 'SMARTCAMPUS AI')}  |  Generated: {data.get('generatedAt', '')}",
         "All PASS/FAIL rows reflect real automated execution against the compiled Express backend, MongoDB Atlas database, production web bundle, and signed Android APK/AAB.",
-        "Temporary end-to-end test records (course code QATEST99) were automatically deleted after execution; no real user accounts were modified or removed.",
-        "Interactive Selenium browser E2E cases and Appium Android device E2E cases are honestly marked NOT RUN because no WebDriver / Chrome DevTools port or Android device/emulator was attached during execution.",
+        "Temporary end-to-end test records (QATEST99 and SELTEST99) were automatically deleted after execution; no real user accounts were modified or removed.",
+        "Website E2E tests ran in real headless Chrome via Selenium WebDriver. Appium Android device-runtime cases are honestly marked NOT RUN because no physical Android device or emulator AVD/system image was installed.",
         "Pass Rate (Executed %) = Passed / (Passed + Failed). Overall Pass Rate (%) = Passed / Total (including NOT RUN cases).",
         "No fabricated, duplicated, or simulated PASS rows are included in this report.",
     ]

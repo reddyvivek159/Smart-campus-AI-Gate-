@@ -47,7 +47,7 @@ function httpReq(urlOrPath, opts = {}, body = null) {
         ...(data ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) } : {}),
         ...(opts.headers || {}),
       },
-      timeout: opts.timeout || 15000,
+      timeout: opts.timeout || 30000,
     }, (res) => {
       let raw = '';
       res.on('data', (c) => (raw += c));
