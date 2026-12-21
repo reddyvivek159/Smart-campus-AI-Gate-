@@ -27,7 +27,13 @@ router.post(
   validate,
   generatePass
 );
-router.post('/verify', authenticate, authorize(UserRole.SECURITY, UserRole.ADMIN), verifyQRPass);
+router.post(
+  '/verify',
+  authenticate,
+  authorize(UserRole.SECURITY, UserRole.ADMIN),
+  verifyQRPass
+);
+// Single canonical route — /qr/leave/:leaveId
 router.get(
   '/leave/:leaveId',
   authenticate,
@@ -36,14 +42,7 @@ router.get(
   validate,
   getQRPass
 );
-router.get(
-  '/:leaveId',
-  authenticate,
-  authorize(UserRole.STUDENT, UserRole.ADMIN),
-  leaveIdParamValidator,
-  validate,
-  getQRPass
-);
+// PDF download route — must be declared BEFORE /:leaveId to avoid shadowing
 router.get(
   '/:leaveId/pdf',
   authenticate,
@@ -51,6 +50,15 @@ router.get(
   leaveIdParamValidator,
   validate,
   downloadQRPassPDF
+);
+// Fallback alias — kept for backward compat but declared AFTER pdf route
+router.get(
+  '/:leaveId',
+  authenticate,
+  authorize(UserRole.STUDENT, UserRole.ADMIN),
+  leaveIdParamValidator,
+  validate,
+  getQRPass
 );
 
 export default router;

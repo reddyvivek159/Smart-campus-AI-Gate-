@@ -23,4 +23,8 @@ const attendanceSessionSchema = new Schema<IAttendanceSession>(
   { timestamps: true }
 );
 
+attendanceSessionSchema.index({ course: 1, sessionDate: -1 });   // sessions per course
+attendanceSessionSchema.index({ faculty: 1, createdAt: -1 });    // faculty today activity
+attendanceSessionSchema.index({ course: 1, faculty: 1 });        // ownership check
+
 export const AttendanceSession = mongoose.model<IAttendanceSession>('AttendanceSession', attendanceSessionSchema);

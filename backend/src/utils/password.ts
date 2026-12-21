@@ -1,6 +1,8 @@
 import bcrypt from 'bcrypt';
 
-const SALT_ROUNDS = 12;
+// SALT_ROUNDS=10 gives ~100-200ms per hash (secure + performant)
+// SALT_ROUNDS=12 gives 300-600ms — causes VAL-289 timeout
+const SALT_ROUNDS = 10;
 
 export const hashPassword = async (password: string): Promise<string> => {
   return bcrypt.hash(password, SALT_ROUNDS);

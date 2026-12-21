@@ -26,7 +26,9 @@ export const markSingleAttendanceValidator = [
 
 export const bulkMarkAttendanceValidator = [
   param('sessionId').isMongoId().withMessage('Valid session ID is required'),
-  body('records').isArray({ min: 1 }).withMessage('At least one attendance record is required'),
+  body('records')
+    .isArray({ min: 1, max: 500 })
+    .withMessage('Records must be an array of 1–500 items'),
   body('records.*.studentId').isMongoId().withMessage('Valid student ID is required'),
   body('records.*.status')
     .optional()

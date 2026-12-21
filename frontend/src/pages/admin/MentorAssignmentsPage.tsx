@@ -40,6 +40,9 @@ export default function AdminMentorAssignmentsPage() {
       setMessage({ type: 'ok', text: res.data.message || 'Assignments saved' });
       queryClient.invalidateQueries({ queryKey: ['mentor-assignments', mentorId] });
       queryClient.invalidateQueries({ queryKey: ['admin-mentors'] });
+      // Invalidate mentor-side caches so mentor dashboard reflects new students immediately
+      queryClient.invalidateQueries({ queryKey: ['mentor-students'] });
+      queryClient.invalidateQueries({ queryKey: ['mentor-report'] });
     },
     onError: (err) => setMessage({ type: 'err', text: getApiErrorMessage(err) }),
   });
@@ -87,7 +90,7 @@ export default function AdminMentorAssignmentsPage() {
                 department?: { name: string }; assignedCount: number;
               }) => (
                 <option key={m._id} value={m._id}>
-                  {m.name} ({m.employeeId}) — {m.department?.name} — {m.assignedCount} students
+                  {m.name} — {m.department?.name} — {m.assignedCount} students
                 </option>
               ))}
             </Select>
@@ -159,7 +162,7 @@ export default function AdminMentorAssignmentsPage() {
                   )}
                 </div>
                 {message && (
-                  <p className={message.type === 'ok' ? 'text-sm text-green-600' : 'text-sm text-red-500'}>
+                  <p className={message.type === 'ok' ? 'text-sm text-teal-400' : 'text-sm text-red-400'}>
                     {message.text}
                   </p>
                 )}

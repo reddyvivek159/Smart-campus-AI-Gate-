@@ -417,8 +417,15 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     }
 
     if (user.lockUntil && user.lockUntil > new Date()) {
-      res.status(423).json({ success: false, message: 'Account locked. Try again later.' });
-      return;
+      // If the account is active, admin may have reactivated it — clear the lock
+      if (user.status === UserStatus.ACTIVE) {
+        user.lockUntil = undefined;
+        user.loginAttempts = 0;
+        await user.save();
+      } else {
+        res.status(423).json({ success: false, message: 'Account locked. Try again later.' });
+        return;
+      }
     }
 
     if (user.status === UserStatus.PENDING) {

@@ -70,8 +70,8 @@ export function HomeCalendarAnnouncements() {
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-      <Card className="overflow-hidden border-slate-200 shadow-md p-0 gap-0">
-        <div className="flex items-center justify-between bg-gradient-to-r from-teal-500 to-cyan-600 text-white px-4 py-2.5">
+      <Card className="overflow-hidden border-border shadow-md p-0 gap-0">
+        <div className="flex items-center justify-between bg-gradient-to-r from-primary to-primary/80 text-white px-4 py-2.5">
           <div className="flex items-center gap-2 font-semibold text-sm tracking-wide">
             <Calendar className="h-4 w-4" />
             HOLIDAY &amp; EVENTS
@@ -108,20 +108,20 @@ export function HomeCalendarAnnouncements() {
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>
-            <span className="text-sm font-medium text-slate-700">
+            <span className="text-sm font-medium text-foreground">
               {viewDate.format('MM/DD/YYYY')}
             </span>
-            <span className="text-xs font-semibold text-teal-700 bg-teal-50 px-2 py-1 rounded">
+            <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded">
               Month
             </span>
           </div>
 
-          <div className="grid grid-cols-7 text-center text-xs font-semibold text-slate-500 mb-1">
+          <div className="grid grid-cols-7 text-center text-xs font-semibold text-muted-foreground mb-1">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
               <div key={d} className="py-1">{d}</div>
             ))}
           </div>
-          <div className="grid grid-cols-7 gap-px bg-slate-100 border border-slate-100 rounded overflow-hidden">
+          <div className="grid grid-cols-7 gap-px bg-border/40 border border-border rounded overflow-hidden">
             {cells.map(({ date, inMonth }) => {
               const key = date.format('YYYY-MM-DD');
               const hasEvent = eventDates.has(key);
@@ -133,26 +133,26 @@ export function HomeCalendarAnnouncements() {
                   type="button"
                   onClick={() => setViewDate(date)}
                   className={cn(
-                    'min-h-[52px] p-1 text-left text-sm bg-white hover:bg-sky-50 transition-colors',
-                    !inMonth && 'text-slate-300 bg-slate-50/80',
-                    isToday && 'ring-2 ring-inset ring-teal-400',
-                    isSelected && inMonth && 'bg-teal-50'
+                    'min-h-[52px] p-1 text-left text-sm bg-card hover:bg-accent/50 transition-colors',
+                    !inMonth && 'text-muted-foreground bg-muted/40',
+                    isToday && 'ring-2 ring-inset ring-primary',
+                    isSelected && inMonth && 'bg-primary/8'
                   )}
                 >
-                  <span className={cn('font-medium', inMonth ? 'text-slate-800' : 'text-slate-300')}>
+                  <span className={cn('font-medium', inMonth ? 'text-foreground' : 'text-muted-foreground/40')}>
                     {date.date()}
                   </span>
                   {hasEvent && inMonth && (
-                    <span className="block w-1.5 h-1.5 rounded-full bg-teal-500 mt-0.5" />
+                    <span className="block w-1.5 h-1.5 rounded-full bg-primary mt-0.5" />
                   )}
                 </button>
               );
             })}
           </div>
           {dayEvents.length > 0 && (
-            <div className="mt-3 p-2 rounded-lg bg-teal-50 border border-teal-100 text-sm">
-              <p className="font-medium text-teal-800 mb-1">{viewDate.format('DD MMM YYYY')}</p>
-              <ul className="list-disc list-inside text-teal-700 space-y-0.5">
+            <div className="mt-3 p-2 rounded-lg bg-primary/8 border border-primary/15 text-sm">
+              <p className="font-medium text-primary/90 mb-1">{viewDate.format('DD MMM YYYY')}</p>
+              <ul className="list-disc list-inside text-primary/70 space-y-0.5">
                 {dayEvents.map((t) => (
                   <li key={t} className="truncate">{t}</li>
                 ))}
@@ -162,8 +162,8 @@ export function HomeCalendarAnnouncements() {
         </CardContent>
       </Card>
 
-      <Card className="overflow-hidden border-slate-200 shadow-md p-0 gap-0 flex flex-col max-h-[480px]">
-        <div className="flex items-center justify-between bg-gradient-to-r from-rose-500 to-red-600 text-white px-4 py-2.5 shrink-0">
+      <Card className="overflow-hidden border-border shadow-md p-0 gap-0 flex flex-col max-h-[480px]">
+        <div className="flex items-center justify-between bg-gradient-to-r from-rose-500 to-rose-600 text-white px-4 py-2.5 shrink-0">
           <div className="flex items-center gap-2 font-semibold text-sm tracking-wide">
             <Bell className="h-4 w-4" />
             NOTIFICATION
@@ -176,27 +176,27 @@ export function HomeCalendarAnnouncements() {
           ) : announcements.length === 0 ? (
             <p className="p-4 text-sm text-muted-foreground">No announcements from principal yet.</p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-border">
               {announcements.map((a) => (
-                <li key={a._id} className="p-4 flex gap-3 hover:bg-slate-50/80">
-                  <div className="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white text-xs font-bold">
+                <li key={a._id} className="p-4 flex gap-3 hover:bg-accent/40 transition-colors">
+                  <div className="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center text-white text-xs font-bold">
                     P
                   </div>
-                  <div className="flex-1 min-w-0 border-l-2 border-teal-400 pl-3">
-                    <p className="text-sm font-semibold text-slate-800">
+                  <div className="flex-1 min-w-0 border-l-2 border-primary/40 pl-3">
+                    <p className="text-sm font-semibold text-foreground">
                       Principal
-                      <span className="font-normal text-slate-500">
+                      <span className="font-normal text-muted-foreground">
                         {' '}on {dayjs(a.createdAt).format('DD/MM/YYYY')}
                       </span>
                     </p>
-                    <p className="text-sm font-medium text-slate-700 mt-1">{a.title}</p>
-                    <p className="text-sm text-slate-600 mt-1 line-clamp-3">{a.content}</p>
+                    <p className="text-sm font-medium text-foreground mt-1">{a.title}</p>
+                    <p className="text-sm text-muted-foreground mt-1 line-clamp-3">{a.content}</p>
                     {(a.pdfUrl || a.imageUrl) && (
                       <a
                         href={a.pdfUrl || a.imageUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 mt-2 text-xs font-medium text-teal-700 bg-teal-50 hover:bg-teal-100 px-2 py-1 rounded"
+                        className="inline-flex items-center gap-1 mt-2 text-xs font-medium text-primary bg-primary/10 hover:bg-primary/15 px-2 py-1 rounded transition-colors"
                       >
                         <Download className="h-3 w-3" />
                         Download

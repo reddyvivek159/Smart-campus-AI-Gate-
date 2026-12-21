@@ -37,7 +37,7 @@ export default function NotificationsPage() {
           ) : (
             <ul className="space-y-3">
               {notifications.map((n: { _id: string; title: string; message: string; category: string; isRead: boolean; createdAt: string }) => (
-                <li key={n._id} className={`border rounded p-4 ${!n.isRead ? 'bg-blue-50/50 dark:bg-blue-950/30' : ''}`}>
+                <li key={n._id} className={`border rounded p-4 ${!n.isRead ? 'bg-accent/50' : ''}`}>
                   <div className="flex justify-between gap-2">
                     <div>
                       <p className="font-medium">{n.title}</p>

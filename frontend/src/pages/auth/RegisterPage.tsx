@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { authService } from '@/services';
+import { getApiErrorMessage } from '@/lib/apiError';
 import { GraduationCap } from 'lucide-react';
 
 const schema = z.object({
@@ -43,10 +44,14 @@ export default function RegisterPage() {
   });
 
   useEffect(() => {
-    authService.getDepartmentsPrograms().then((res) => {
-      setDepartments(res.data.departments || []);
-      setPrograms(res.data.programs || []);
-    });
+    authService.getDepartmentsPrograms()
+      .then((res) => {
+        setDepartments(res.data.departments || []);
+        setPrograms(res.data.programs || []);
+      })
+      .catch((err) => {
+        setError(getApiErrorMessage(err, 'Failed to load departments and programs'));
+      });
   }, []);
 
   const onSubmit = async (data: FormData) => {
@@ -66,19 +71,18 @@ export default function RegisterPage() {
         },
       });
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setError(msg || 'Registration failed');
+      setError(getApiErrorMessage(err, 'Registration failed'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen py-8 bg-gradient-to-b from-sky-50 to-white">
+    <div className="min-h-screen py-8 bg-background">
       <div className="container mx-auto px-4 max-w-2xl">
         <Card>
           <CardHeader className="text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
               <GraduationCap className="h-6 w-6" />
             </div>
             <CardTitle>Student Registration</CardTitle>

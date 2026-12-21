@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { authService } from '@/services';
+import { getApiErrorMessage } from '@/lib/apiError';
 import { UserRole } from '@/types';
 import { getRoleLabel } from '@/lib/utils';
 import { GraduationCap } from 'lucide-react';
@@ -36,15 +37,19 @@ export default function StaffRegisterPage() {
   useEffect(() => {
     if (!role || !STAFF_ROLES.includes(role)) return;
     if (['faculty', 'mentor', 'hod'].includes(role)) {
-      authService.getDepartmentsPrograms().then((res) => {
-        setDepartments(res.data.departments || []);
-      });
+      authService.getDepartmentsPrograms()
+        .then((res) => {
+          setDepartments(res.data.departments || []);
+        })
+        .catch((err) => {
+          setError(getApiErrorMessage(err, 'Failed to load departments'));
+        });
     }
   }, [role]);
 
   if (!role || !STAFF_ROLES.includes(role)) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="max-w-md w-full">
           <CardContent className="pt-6">
             <p className="text-center text-muted-foreground">Invalid registration role.</p>
@@ -97,19 +102,18 @@ export default function StaffRegisterPage() {
         },
       });
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setError(msg || 'Registration failed');
+      setError(getApiErrorMessage(err, 'Registration failed'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen py-8 bg-gradient-to-b from-sky-50 to-white">
+    <div className="min-h-screen py-8 bg-background">
       <div className="container mx-auto px-4 max-w-lg">
         <Card>
           <CardHeader className="text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
               <GraduationCap className="h-6 w-6" />
             </div>
             <CardTitle>{getRoleLabel(role)} Registration</CardTitle>

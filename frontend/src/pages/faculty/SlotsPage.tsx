@@ -105,7 +105,10 @@ export default function FacultySlotsPage() {
                 ))}
               </Select>
               {courseList.length === 0 && (
-                <p className="text-xs text-muted-foreground mt-1">Create a course first under Courses.</p>
+                <p className="text-xs text-amber-500 mt-1">
+                  No courses yet —{' '}
+                  <a href="/faculty/courses" className="underline">create a course first</a>.
+                </p>
               )}
             </div>
             <div>

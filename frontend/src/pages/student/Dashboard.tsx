@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { useAuthStore } from '@/store/authStore';
-import { analyticsService, attendanceService, leaveService } from '@/services';
+import { courseService, attendanceService, leaveService } from '@/services';
 import { getAttendanceColor } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -14,7 +14,10 @@ export default function StudentDashboard() {
   const { data: attendance } = useQuery({
     queryKey: ['my-attendance'],
     queryFn: () => attendanceService.getMyAttendance().then((r) => r.data),
+    staleTime: 0,
     refetchOnWindowFocus: true,
+    refetchOnMount: true,
+    refetchInterval: 30000, // auto-refresh every 30s in case faculty just marked
   });
 
   const { data: leaves } = useQuery({
@@ -22,7 +25,16 @@ export default function StudentDashboard() {
     queryFn: () => leaveService.getMyLeaves().then((r) => r.data),
   });
 
+  const { data: myCoursesData } = useQuery({
+    queryKey: ['my-courses'],
+    queryFn: () => courseService.getMyCourses().then((r) => r.data),
+    staleTime: 0,
+    refetchOnWindowFocus: true,
+    refetchOnMount: true,
+  });
+
   const pct = attendance?.summary?.percentage ?? 0;
+  const enrolledCount = myCoursesData?.courses?.length ?? attendance?.courses?.length ?? 0;
   const pendingLeaves = leaves?.leaves?.filter((l: { status: string }) => l.status.includes('pending') || l.status === 'under_review').length ?? 0;
 
   return (
@@ -37,7 +49,7 @@ export default function StudentDashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="Attendance" value={`${pct}%`} icon={ClipboardCheck} description="Current semester" />
         <StatCard title="Pending Leaves" value={pendingLeaves} icon={FileText} />
-        <StatCard title="Courses" value={attendance?.courses?.length ?? 0} icon={BookOpen} />
+        <StatCard title="Courses" value={enrolledCount} icon={BookOpen} />
         <StatCard title="QR Passes" value={leaves?.leaves?.filter((l: { status: string }) => l.status === 'approved').length ?? 0} icon={QrCode} />
       </div>
 

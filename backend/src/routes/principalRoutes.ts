@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   getInstitutionAnalytics,
+  getDetailedAnalytics,
   getDepartmentsOverview,
   getSecurityLogs,
   getLeaveRequests,
@@ -13,6 +14,7 @@ const router = Router();
 router.use(authenticate, authorize(UserRole.PRINCIPAL));
 
 router.get('/analytics', getInstitutionAnalytics);
+router.get('/detailed-analytics', getDetailedAnalytics);
 router.get('/departments', getDepartmentsOverview);
 router.get('/security-logs', getSecurityLogs);
 router.get('/leave-requests', getLeaveRequests);

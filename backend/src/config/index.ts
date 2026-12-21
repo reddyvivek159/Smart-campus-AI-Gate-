@@ -32,4 +32,20 @@ export const config = {
     from: process.env.SMTP_FROM || process.env.SMTP_USER || '',
   },
   resendFromEmail: process.env.RESEND_FROM_EMAIL || 'SMARTCAMPUS AI <onboarding@resend.dev>',
+  logging: {
+    provider:  (process.env.LOGGING_PROVIDER || 'local') as 'datadog' | 'loggly' | 'local',
+    endpoint:  process.env.LOGGING_ENDPOINT  || '',
+    datadogKey: process.env.DATADOG_API_KEY  || '',
+    logglyToken: process.env.LOGGLY_TOKEN    || '',
+    level:     process.env.LOG_LEVEL         || 'info',
+  },
+  redis: {
+    host:           process.env.REDIS_HOST            || '',
+    port:           parseInt(process.env.REDIS_PORT   || '6379', 10),
+    password:       process.env.REDIS_PASSWORD        || '',
+    db:             parseInt(process.env.REDIS_DB      || '0', 10),
+    tls:            process.env.REDIS_TLS             === 'true',
+    connectTimeout: parseInt(process.env.REDIS_CONNECT_TIMEOUT || '3000', 10),
+    commandTimeout: parseInt(process.env.REDIS_COMMAND_TIMEOUT || '2000', 10),
+  },
 };

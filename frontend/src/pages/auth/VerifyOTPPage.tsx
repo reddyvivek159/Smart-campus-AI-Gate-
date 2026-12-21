@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { authService } from '@/services';
+import { getApiErrorMessage } from '@/lib/apiError';
 import { UserRole } from '@/types';
 
 export default function VerifyOTPPage() {
@@ -49,8 +50,7 @@ export default function VerifyOTPPage() {
         });
       }
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setError(msg || 'Verification failed');
+      setError(getApiErrorMessage(err, 'Verification failed'));
     } finally {
       setLoading(false);
     }
@@ -61,8 +61,8 @@ export default function VerifyOTPPage() {
     try {
       const res = await authService.resendOTP(email, step);
       setMessage(res.data.message);
-    } catch {
-      setError('Failed to resend OTP');
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, 'Failed to resend OTP'));
     }
   };
 
@@ -81,7 +81,7 @@ export default function VerifyOTPPage() {
         : `Enter the 6-digit OTP sent to ${parentEmail || 'parent email'}`;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>{title}</CardTitle>
@@ -98,7 +98,7 @@ export default function VerifyOTPPage() {
               className="text-center text-2xl tracking-widest"
             />
           </div>
-          {message && <p className="text-sm text-green-600">{message}</p>}
+          {message && <p className="text-sm text-teal-400">{message}</p>}
           {error && <p className="text-sm text-red-500">{error}</p>}
           <Button onClick={handleVerify} className="w-full" disabled={loading || otp.length !== 6}>
             {loading ? 'Verifying...' : 'Verify OTP'}

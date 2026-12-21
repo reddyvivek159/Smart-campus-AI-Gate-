@@ -5,6 +5,7 @@ import { User } from '../models';
 import { UserStatus } from '../types';
 import { config } from '../config';
 import { initNotificationSocket } from '../services/notificationService';
+import { setSocketServer } from '../services/socketRef';
 
 interface AuthenticatedSocket extends Socket {
   userId?: string;
@@ -14,7 +15,7 @@ interface AuthenticatedSocket extends Socket {
 export const initSocket = (httpServer: HttpServer): Server => {
   const io = new Server(httpServer, {
     cors: {
-      origin: config.frontendUrl,
+      origin: true,
       methods: ['GET', 'POST'],
       credentials: true,
     },
@@ -61,7 +62,7 @@ export const initSocket = (httpServer: HttpServer): Server => {
   });
 
   initNotificationSocket(io);
-
+  setSocketServer(io);
   return io;
 };
 

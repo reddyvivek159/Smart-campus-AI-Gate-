@@ -73,8 +73,29 @@ export const submitLeave = async (req: Request, res: Response): Promise<void> =>
 
     const fromDate = new Date(req.body.fromDate);
     const toDate = new Date(req.body.toDate);
+
+    // Reject past dates — leave must start today or in the future
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (fromDate < today) {
+      res.status(400).json({ success: false, message: 'Cannot apply leave for past dates. From date must be today or a future date.' });
+      return;
+    }
     if (toDate < fromDate) {
       res.status(400).json({ success: false, message: 'To date must be on or after from date' });
+      return;
+    }
+
+    // Prevent overlapping leave requests for the same student
+    const overlapping = await LeaveRequest.findOne({
+      student: student._id,
+      status: { $nin: [LeaveStatus.REJECTED] },
+      $or: [
+        { fromDate: { $lte: toDate }, toDate: { $gte: fromDate } },
+      ],
+    });
+    if (overlapping) {
+      res.status(400).json({ success: false, message: 'You already have a leave request overlapping these dates.' });
       return;
     }
 

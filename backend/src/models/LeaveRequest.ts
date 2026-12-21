@@ -52,4 +52,9 @@ const leaveRequestSchema = new Schema<ILeaveRequest>(
   { timestamps: true }
 );
 
+leaveRequestSchema.index({ student: 1, status: 1 });           // student leave list
+leaveRequestSchema.index({ status: 1, createdAt: -1 });        // pending/approved filters
+leaveRequestSchema.index({ fromDate: 1, toDate: 1 });          // date overlap check
+leaveRequestSchema.index({ course: 1, status: 1 });            // faculty leave review
+
 export const LeaveRequest = mongoose.model<ILeaveRequest>('LeaveRequest', leaveRequestSchema);

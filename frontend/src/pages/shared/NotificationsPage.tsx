@@ -48,7 +48,7 @@ export default function NotificationsPage() {
               }) => (
                 <li
                   key={n._id}
-                  className={`border rounded-lg p-4 ${!n.isRead ? 'bg-sky-50 border-sky-200' : 'border-slate-100'}`}
+                  className={`border rounded-lg p-4 transition-colors ${!n.isRead ? 'bg-accent/50 border-primary/20' : 'border-border'}`}
                 >
                   <div className="flex justify-between gap-2">
                     <div>

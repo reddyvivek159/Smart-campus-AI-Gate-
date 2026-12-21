@@ -45,24 +45,27 @@ export function NotificationBell() {
       <Button
         variant="ghost"
         size="icon"
-        className="relative"
+        className="relative text-muted-foreground hover:text-foreground"
         onClick={() => setOpen((o) => !o)}
         aria-label="Notifications"
       >
         <Bell className="h-5 w-5" />
         {unread > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-white">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
       </Button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-xl border border-sky-100 bg-white shadow-xl z-50 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b bg-sky-50">
-            <span className="font-semibold text-sm">Notifications</span>
+        <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-xl border border-border bg-card shadow-xl shadow-primary/10 z-50 overflow-hidden">
+          {/* Header */}
+          <div className="flex items-center justify-between px-4 py-3 border-b bg-secondary">
+            <span className="font-semibold text-sm text-foreground">Notifications</span>
             {unread > 0 && <Badge variant="danger">{unread} new</Badge>}
           </div>
+
+          {/* List */}
           <div className="max-h-80 overflow-y-auto">
             {notifications.length === 0 ? (
               <p className="p-4 text-sm text-muted-foreground text-center">No notifications yet</p>
@@ -74,8 +77,8 @@ export function NotificationBell() {
                   key={n._id}
                   type="button"
                   className={cn(
-                    'w-full text-left px-4 py-3 border-b hover:bg-sky-50/80 transition-colors',
-                    !n.isRead && 'bg-sky-50/50'
+                    'w-full text-left px-4 py-3 border-b hover:bg-accent transition-colors duration-150',
+                    !n.isRead && 'bg-accent/50'
                   )}
                   onClick={() => {
                     if (!n.isRead) markReadMutation.mutate(n._id);
@@ -83,7 +86,7 @@ export function NotificationBell() {
                     if (n.link) navigate(n.link);
                   }}
                 >
-                  <p className="font-medium text-sm">{n.title}</p>
+                  <p className="font-medium text-sm text-foreground">{n.title}</p>
                   <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5">{n.message}</p>
                   <p className="text-[10px] text-muted-foreground mt-1">
                     {new Date(n.createdAt).toLocaleString()}
@@ -92,7 +95,9 @@ export function NotificationBell() {
               ))
             )}
           </div>
-          <div className="p-2 border-t bg-slate-50">
+
+          {/* Footer */}
+          <div className="p-2 border-t bg-muted/50">
             <Button
               variant="ghost"
               size="sm"

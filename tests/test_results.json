@@ -1,0 +1,1596 @@
+{
+  "generatedAt": "2026-12-21 11:56:48",
+  "project": "SMARTCAMPUS AI",
+  "suites": [
+    {
+      "key": "selenium",
+      "name": "Selenium - Website Tests",
+      "rows": [
+        {
+          "id": "WEB_E2E_001",
+          "category": "Build & Assets",
+          "description": "Production web bundle dist/index.html exists and includes viewport-fit=cover",
+          "status": "PASS",
+          "durationMs": 3,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_002",
+          "category": "Build & Assets",
+          "description": "Offline fallback page dist/offline.html exists with Retry button",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_003",
+          "category": "Build & Assets",
+          "description": "Version manifest dist/version.json exists with valid JSON [v1.0.0 (1)]",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_004",
+          "category": "Configuration",
+          "description": "frontend/src/services/api.ts uses env-based VITE_API_URL (no hardcoded LAN IP)",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_005",
+          "category": "Configuration",
+          "description": "NotificationListener uses getSocketUrl() (no hardcoded LAN IP)",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_006",
+          "category": "Configuration",
+          "description": "vercel.json sets no-cache headers for index.html & immutable for /assets/*",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_007",
+          "category": "Routes & Roles",
+          "description": "AppRoutes defines all 7 role dashboards (student, faculty, mentor, hod, principal, security, admin)",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_008",
+          "category": "Routes & Roles",
+          "description": "LoginPage hides Register link for admin role and removes hardcoded IP error",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_009",
+          "category": "Attendance Fix Verification",
+          "description": "Faculty AttendancePage optimistically updates sessions cache & shows P/A counts",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_010",
+          "category": "Course Registration Fix Verification",
+          "description": "Student CoursesPage ranks approved > pending > rejected to prevent stale overwrite",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_011",
+          "category": "Authentication Flow",
+          "description": "Verify Student login form rejects empty fields and shows inline errors [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_012",
+          "category": "Authentication Flow",
+          "description": "Verify Student login with invalid credentials displays server error toast [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_013",
+          "category": "Authentication Flow",
+          "description": "Verify Student login with valid credentials redirects to /student/dashboard [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_014",
+          "category": "Authentication Flow",
+          "description": "Verify Faculty login redirects to /faculty/dashboard [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_015",
+          "category": "Authentication Flow",
+          "description": "Verify Mentor login redirects to /mentor/dashboard [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_016",
+          "category": "Authentication Flow",
+          "description": "Verify HOD login redirects to /hod/dashboard [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_017",
+          "category": "Authentication Flow",
+          "description": "Verify Principal login redirects to /principal/dashboard [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_018",
+          "category": "Authentication Flow",
+          "description": "Verify Security login redirects to /security/dashboard [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_019",
+          "category": "Authentication Flow",
+          "description": "Verify Admin login redirects to /admin/dashboard [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_020",
+          "category": "Authentication Flow",
+          "description": "Verify session persists across browser page refresh (F5) [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_021",
+          "category": "Authentication Flow",
+          "description": "Verify Logout clears localStorage tokens and redirects to / [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_022",
+          "category": "Registration & Recovery",
+          "description": "Verify Student registration loads department & program dropdowns [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_023",
+          "category": "Registration & Recovery",
+          "description": "Verify Staff registration works for faculty/mentor/hod/principal/security [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_024",
+          "category": "Registration & Recovery",
+          "description": "Verify Forgot Password inline empty-email error and OTP step transition [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_025",
+          "category": "Attendance Flow",
+          "description": "Verify Faculty marks attendance and LastAttendancePanel shows live P/A counts [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_026",
+          "category": "Attendance Flow",
+          "description": "Verify Student Attendance report expands per-course session history [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_027",
+          "category": "Course Registration",
+          "description": "Verify Student registers for multiple courses and sees Pending status [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_028",
+          "category": "Course Registration",
+          "description": "Verify Faculty approves request and Student status updates in real time [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_029",
+          "category": "Admin Dashboard",
+          "description": "Verify Admin dashboard displays Courses & Enrollment counts and Approve/Reject actions [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "WEB_E2E_030",
+          "category": "Responsive Layout",
+          "description": "Verify layout renders cleanly at 360px mobile, 768px tablet, and 1920px desktop viewports [NOT RUN: Selenium WebDriver / Chrome remote debugging not attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        }
+      ]
+    },
+    {
+      "key": "appium",
+      "name": "Appium - Android Tests",
+      "rows": [
+        {
+          "id": "MOB_E2E_001",
+          "category": "Build Artifacts",
+          "description": "Signed Release APK frontend/SMARTCAMPUS-AI-release.apk exists and is > 1 MB [4.39 MB]",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "MOB_E2E_002",
+          "category": "Build Artifacts",
+          "description": "Signed Release AAB frontend/SMARTCAMPUS-AI-release.aab exists and is > 1 MB [4.22 MB]",
+          "status": "PASS",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "MOB_E2E_003",
+          "category": "Signing Verification",
+          "description": "Release APK verifies with apksigner (APK Signature Scheme v2) [v2 verified]",
+          "status": "PASS",
+          "durationMs": 575,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "MOB_E2E_004",
+          "category": "Signing Verification",
+          "description": "Release AAB verifies with jarsigner [jar verified]",
+          "status": "PASS",
+          "durationMs": 914,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_005",
+          "category": "Manifest & Permissions",
+          "description": "APK metadata matches com.smartcampus.app, v1.0.0, SMARTCAMPUS AI, minSdk 24, targetSdk 36 [metadata matched]",
+          "status": "PASS",
+          "durationMs": 62,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_006",
+          "category": "Manifest & Permissions",
+          "description": "APK is non-debuggable and requests only minimal permissions (INTERNET, ACCESS_NETWORK_STATE, CAMERA)",
+          "status": "PASS",
+          "durationMs": 39,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_007",
+          "category": "Security Configuration",
+          "description": "AndroidManifest sets allowBackup=false, usesCleartextTraffic=false, and networkSecurityConfig",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_008",
+          "category": "Security Configuration",
+          "description": "network_security_config.xml enforces HTTPS by default with system trust anchors",
+          "status": "PASS",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_009",
+          "category": "Security Configuration",
+          "description": "MainActivity enforces MIXED_CONTENT_NEVER_ALLOW and disables file URL cross-origin access",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_010",
+          "category": "Security Configuration",
+          "description": "Signing secrets (.jks, .keystore, keystore.properties) are excluded in .gitignore",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_011",
+          "category": "Branding Assets",
+          "description": "All mipmap launcher icons (mdpi..xxxhdpi) exist and are non-empty PNGs",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_012",
+          "category": "Branding Assets",
+          "description": "Splash screen PNGs exist for portrait and landscape densities",
+          "status": "PASS",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_013",
+          "category": "Splash Screen Transition",
+          "description": "Verify custom dark splash screen displays on cold launch and transitions smoothly [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_014",
+          "category": "User Authentication",
+          "description": "Verify Student/Faculty/Admin login and keyboard adjustResize behavior on phone [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_015",
+          "category": "User Authentication",
+          "description": "Verify session persists after closing and reopening the app [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_016",
+          "category": "Web-to-APK Sync",
+          "description": "Verify attendance marked on web immediately reflects in Android app [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_017",
+          "category": "Web-to-APK Sync",
+          "description": "Verify course registration submitted in Android app appears in Faculty web portal [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_018",
+          "category": "Native Back Button",
+          "description": "Verify hardware back navigates WebView history and requires double-press to exit [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_019",
+          "category": "Camera & QR Scanner",
+          "description": "Verify runtime CAMERA permission prompt appears and scans QR gate pass [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_020",
+          "category": "File Upload & Download",
+          "description": "Verify profile photo/leave attachment upload and PDF pass download via DownloadManager [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_021",
+          "category": "External Intents",
+          "description": "Verify tel:, mailto:, and sms: links open native Android apps [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        },
+        {
+          "id": "MOB_E2E_022",
+          "category": "Offline Screen",
+          "description": "Verify branded offline.html displays with Retry button when internet is disconnected [NOT RUN: No Android device/emulator or Appium server attached in this environment]",
+          "status": "NOT RUN",
+          "durationMs": 0,
+          "timestamp": "2026-12-21 11:56:47"
+        }
+      ]
+    },
+    {
+      "key": "unit",
+      "name": "Unit Tests - API",
+      "rows": [
+        {
+          "id": "API_UNT_001",
+          "category": "Health & Diagnostics",
+          "description": "GET /health returns 200 healthy status and timestamp [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 3,
+          "timestamp": "2026-12-21 11:53:14"
+        },
+        {
+          "id": "API_UNT_002",
+          "category": "Health & Diagnostics",
+          "description": "GET /api/health returns liveness JSON with uptime [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 3,
+          "timestamp": "2026-12-21 11:53:14"
+        },
+        {
+          "id": "API_UNT_003",
+          "category": "Health & Diagnostics",
+          "description": "GET /api/health/logging returns logging provider diagnostics [HTTP 200, provider=local]",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:53:14"
+        },
+        {
+          "id": "API_UNT_004",
+          "category": "Health & Diagnostics",
+          "description": "GET /api/health/redis returns cache provider diagnostics [HTTP 503, provider=memory]",
+          "status": "PASS",
+          "durationMs": 3,
+          "timestamp": "2026-12-21 11:53:14"
+        },
+        {
+          "id": "API_UNT_005",
+          "category": "Health & Diagnostics",
+          "description": "GET /api/docs/ serves Swagger API documentation [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 4,
+          "timestamp": "2026-12-21 11:53:14"
+        },
+        {
+          "id": "API_UNT_006",
+          "category": "Security Headers",
+          "description": "Helmet sets X-Content-Type-Options: nosniff header",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:53:14"
+        },
+        {
+          "id": "API_UNT_007",
+          "category": "Security Headers",
+          "description": "Helmet removes X-Powered-By Express fingerprint header",
+          "status": "PASS",
+          "durationMs": 1,
+          "timestamp": "2026-12-21 11:53:14"
+        },
+        {
+          "id": "API_UNT_008",
+          "category": "Security Headers",
+          "description": "CORS echoes allowed Origin with credentials: true",
+          "status": "PASS",
+          "durationMs": 197,
+          "timestamp": "2026-12-21 11:53:15"
+        },
+        {
+          "id": "API_UNT_009",
+          "category": "Security Headers",
+          "description": "Rate limiter sets standard RateLimit headers",
+          "status": "PASS",
+          "durationMs": 416,
+          "timestamp": "2026-12-21 11:53:15"
+        },
+        {
+          "id": "API_UNT_010",
+          "category": "Error Handling",
+          "description": "Unknown route returns HTTP 404 JSON without stack trace [HTTP 404]",
+          "status": "PASS",
+          "durationMs": 3,
+          "timestamp": "2026-12-21 11:53:15"
+        },
+        {
+          "id": "API_UNT_011",
+          "category": "Auth Endpoints",
+          "description": "GET /api/v1/auth/departments-programs returns seeded departments & programs [depts=10, progs=5]",
+          "status": "PASS",
+          "durationMs": 189,
+          "timestamp": "2026-12-21 11:53:15"
+        },
+        {
+          "id": "API_UNT_012",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/login rejects unknown student credentials with HTTP 401 [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 129,
+          "timestamp": "2026-12-21 11:53:15"
+        },
+        {
+          "id": "API_UNT_013",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/login rejects unknown faculty credentials with HTTP 401 [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 287,
+          "timestamp": "2026-12-21 11:53:16"
+        },
+        {
+          "id": "API_UNT_014",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/login rejects unknown mentor credentials with HTTP 401 [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 396,
+          "timestamp": "2026-12-21 11:53:16"
+        },
+        {
+          "id": "API_UNT_015",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/login rejects unknown hod credentials with HTTP 401 [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 112,
+          "timestamp": "2026-12-21 11:53:16"
+        },
+        {
+          "id": "API_UNT_016",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/login rejects unknown principal credentials with HTTP 401 [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 78,
+          "timestamp": "2026-12-21 11:53:16"
+        },
+        {
+          "id": "API_UNT_017",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/login rejects unknown security credentials with HTTP 401 [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 75,
+          "timestamp": "2026-12-21 11:53:16"
+        },
+        {
+          "id": "API_UNT_018",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/login rejects unknown admin credentials with HTTP 401 [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 147,
+          "timestamp": "2026-12-21 11:53:16"
+        },
+        {
+          "id": "API_UNT_019",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/login succeeds for seeded admin account [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 1229,
+          "timestamp": "2026-12-21 11:53:18"
+        },
+        {
+          "id": "API_UNT_020",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/login rejects role mismatch (admin as student) [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 91,
+          "timestamp": "2026-12-21 11:53:18"
+        },
+        {
+          "id": "API_UNT_021",
+          "category": "JWT & Session",
+          "description": "POST /api/v1/auth/refresh-token issues new access & refresh token pair [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 237,
+          "timestamp": "2026-12-21 11:53:18"
+        },
+        {
+          "id": "API_UNT_022",
+          "category": "JWT & Session",
+          "description": "POST /api/v1/auth/logout invalidates stored refresh token [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 323,
+          "timestamp": "2026-12-21 11:53:18"
+        },
+        {
+          "id": "API_UNT_023",
+          "category": "JWT & Session",
+          "description": "POST /api/v1/auth/refresh-token rejects token after logout (HTTP 401) [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 114,
+          "timestamp": "2026-12-21 11:53:18"
+        },
+        {
+          "id": "API_UNT_024",
+          "category": "JWT & Session",
+          "description": "Protected endpoint rejects missing Authorization header (HTTP 401) [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:53:18"
+        },
+        {
+          "id": "API_UNT_025",
+          "category": "JWT & Session",
+          "description": "Protected endpoint rejects tampered JWT signature (HTTP 401) [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:53:18"
+        },
+        {
+          "id": "API_UNT_026",
+          "category": "JWT & Session",
+          "description": "Protected endpoint rejects expired JWT token (HTTP 401) [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:53:18"
+        },
+        {
+          "id": "API_UNT_027",
+          "category": "JWT & Session",
+          "description": "bcrypt hash & verify round-trip works securely",
+          "status": "PASS",
+          "durationMs": 272,
+          "timestamp": "2026-12-21 11:53:19"
+        },
+        {
+          "id": "API_UNT_028",
+          "category": "Auth Endpoints",
+          "description": "POST /api/v1/auth/forgot-password returns safe generic message for unknown email [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 407,
+          "timestamp": "2026-12-21 11:53:19"
+        },
+        {
+          "id": "API_UNT_029",
+          "category": "Role Auth & Profile",
+          "description": "GET /api/v1/auth/me returns profile for active student [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 4927,
+          "timestamp": "2026-12-21 11:53:24"
+        },
+        {
+          "id": "API_UNT_030",
+          "category": "Role Dashboards",
+          "description": "GET /api/v1/attendance/my succeeds for student [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 5902,
+          "timestamp": "2026-12-21 11:53:30"
+        },
+        {
+          "id": "API_UNT_031",
+          "category": "Role Auth & Profile",
+          "description": "GET /api/v1/auth/me returns profile for active faculty [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 5077,
+          "timestamp": "2026-12-21 11:53:35"
+        },
+        {
+          "id": "API_UNT_032",
+          "category": "Role Dashboards",
+          "description": "GET /api/v1/courses/my-courses succeeds for faculty [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 4413,
+          "timestamp": "2026-12-21 11:53:39"
+        },
+        {
+          "id": "API_UNT_033",
+          "category": "Role Auth & Profile",
+          "description": "GET /api/v1/auth/me returns profile for active mentor [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 503,
+          "timestamp": "2026-12-21 11:53:40"
+        },
+        {
+          "id": "API_UNT_034",
+          "category": "Role Dashboards",
+          "description": "GET /api/v1/mentor/students succeeds for mentor [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 455,
+          "timestamp": "2026-12-21 11:53:40"
+        },
+        {
+          "id": "API_UNT_035",
+          "category": "Role Auth & Profile",
+          "description": "GET /api/v1/auth/me returns profile for active hod [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 404,
+          "timestamp": "2026-12-21 11:53:41"
+        },
+        {
+          "id": "API_UNT_036",
+          "category": "Role Dashboards",
+          "description": "GET /api/v1/hod/analytics succeeds for hod [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 922,
+          "timestamp": "2026-12-21 11:53:42"
+        },
+        {
+          "id": "API_UNT_037",
+          "category": "Role Auth & Profile",
+          "description": "GET /api/v1/auth/me returns profile for active principal [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 713,
+          "timestamp": "2026-12-21 11:53:42"
+        },
+        {
+          "id": "API_UNT_038",
+          "category": "Role Dashboards",
+          "description": "GET /api/v1/principal/analytics succeeds for principal [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 303,
+          "timestamp": "2026-12-21 11:53:43"
+        },
+        {
+          "id": "API_UNT_039",
+          "category": "Role Auth & Profile",
+          "description": "GET /api/v1/auth/me returns profile for active security [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 358,
+          "timestamp": "2026-12-21 11:53:43"
+        },
+        {
+          "id": "API_UNT_040",
+          "category": "Role Dashboards",
+          "description": "GET /api/v1/security/today-stats succeeds for security [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 291,
+          "timestamp": "2026-12-21 11:53:43"
+        },
+        {
+          "id": "API_UNT_041",
+          "category": "Role Auth & Profile",
+          "description": "GET /api/v1/auth/me returns profile for active admin [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 462,
+          "timestamp": "2026-12-21 11:53:44"
+        },
+        {
+          "id": "API_UNT_042",
+          "category": "Role Dashboards",
+          "description": "GET /api/v1/admin/dashboard succeeds for admin [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 304,
+          "timestamp": "2026-12-21 11:53:44"
+        },
+        {
+          "id": "API_UNT_043",
+          "category": "RBAC Authorization",
+          "description": "RBAC: student blocked on /admin/dashboard returns HTTP 403 [HTTP 403]",
+          "status": "PASS",
+          "durationMs": 110,
+          "timestamp": "2026-12-21 11:53:44"
+        },
+        {
+          "id": "API_UNT_044",
+          "category": "RBAC Authorization",
+          "description": "RBAC: student blocked on /faculty/courses/registrations returns HTTP 403 [HTTP 403]",
+          "status": "PASS",
+          "durationMs": 105,
+          "timestamp": "2026-12-21 11:53:44"
+        },
+        {
+          "id": "API_UNT_045",
+          "category": "RBAC Authorization",
+          "description": "RBAC: student blocked on /hod/analytics returns HTTP 403 [HTTP 403]",
+          "status": "PASS",
+          "durationMs": 117,
+          "timestamp": "2026-12-21 11:53:44"
+        },
+        {
+          "id": "API_UNT_046",
+          "category": "RBAC Authorization",
+          "description": "RBAC: student blocked on /principal/analytics returns HTTP 403 [HTTP 403]",
+          "status": "PASS",
+          "durationMs": 75,
+          "timestamp": "2026-12-21 11:53:45"
+        },
+        {
+          "id": "API_UNT_047",
+          "category": "RBAC Authorization",
+          "description": "RBAC: student blocked on /security/logs returns HTTP 403 [HTTP 403]",
+          "status": "PASS",
+          "durationMs": 113,
+          "timestamp": "2026-12-21 11:53:45"
+        },
+        {
+          "id": "API_UNT_048",
+          "category": "RBAC Authorization",
+          "description": "RBAC: faculty blocked on /admin/users returns HTTP 403 [HTTP 403]",
+          "status": "PASS",
+          "durationMs": 98,
+          "timestamp": "2026-12-21 11:53:45"
+        },
+        {
+          "id": "API_UNT_049",
+          "category": "RBAC Authorization",
+          "description": "RBAC: faculty blocked on /attendance/my returns HTTP 403 [HTTP 403]",
+          "status": "PASS",
+          "durationMs": 100,
+          "timestamp": "2026-12-21 11:53:45"
+        },
+        {
+          "id": "API_UNT_050",
+          "category": "RBAC Authorization",
+          "description": "RBAC: admin blocked on /mentor/students returns HTTP 403 [HTTP 403]",
+          "status": "PASS",
+          "durationMs": 81,
+          "timestamp": "2026-12-21 11:53:45"
+        },
+        {
+          "id": "API_UNT_051",
+          "category": "RBAC Authorization",
+          "description": "RBAC: security blocked on /hod/faculty returns HTTP 403 [HTTP 403]",
+          "status": "PASS",
+          "durationMs": 98,
+          "timestamp": "2026-12-21 11:53:45"
+        },
+        {
+          "id": "API_UNT_052",
+          "category": "Courses",
+          "description": "GET /api/v1/courses returns active courses with enrollment counts [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 340,
+          "timestamp": "2026-12-21 11:53:45"
+        },
+        {
+          "id": "API_UNT_053",
+          "category": "Slots",
+          "description": "GET /api/v1/slots returns slot list [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 689,
+          "timestamp": "2026-12-21 11:53:46"
+        },
+        {
+          "id": "API_UNT_054",
+          "category": "Leaves",
+          "description": "GET /api/v1/leaves/my-leaves returns student leaves [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 311,
+          "timestamp": "2026-12-21 11:53:46"
+        },
+        {
+          "id": "API_UNT_055",
+          "category": "QR Passes",
+          "description": "GET /api/v1/qr/my-passes returns student QR passes [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 301,
+          "timestamp": "2026-12-21 11:53:47"
+        },
+        {
+          "id": "API_UNT_056",
+          "category": "Timetable",
+          "description": "GET /api/v1/timetable returns timetable entries [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 288,
+          "timestamp": "2026-12-21 11:53:47"
+        },
+        {
+          "id": "API_UNT_057",
+          "category": "Timetable",
+          "description": "GET /api/v1/timetable/today returns today classes [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 359,
+          "timestamp": "2026-12-21 11:53:47"
+        },
+        {
+          "id": "API_UNT_058",
+          "category": "Announcements",
+          "description": "GET /api/v1/announcements returns active announcements [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 414,
+          "timestamp": "2026-12-21 11:53:48"
+        },
+        {
+          "id": "API_UNT_059",
+          "category": "Notifications",
+          "description": "GET /api/v1/notifications returns user notifications [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 617,
+          "timestamp": "2026-12-21 11:53:48"
+        },
+        {
+          "id": "API_UNT_060",
+          "category": "Search",
+          "description": "GET /api/v1/search?q=CS returns global search results [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 345,
+          "timestamp": "2026-12-21 11:53:49"
+        },
+        {
+          "id": "API_UNT_061",
+          "category": "Analytics",
+          "description": "GET /api/v1/analytics/dashboard returns analytics overview [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 272,
+          "timestamp": "2026-12-21 11:53:49"
+        },
+        {
+          "id": "API_UNT_062",
+          "category": "Departments",
+          "description": "GET /api/v1/departments returns department list [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 132,
+          "timestamp": "2026-12-21 11:53:49"
+        },
+        {
+          "id": "API_UNT_063",
+          "category": "Admin",
+          "description": "GET /api/v1/admin/users returns paginated users with profiles [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 2030,
+          "timestamp": "2026-12-21 11:53:51"
+        },
+        {
+          "id": "API_UNT_064",
+          "category": "Admin",
+          "description": "GET /api/v1/admin/mentors returns active mentors [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 379,
+          "timestamp": "2026-12-21 11:53:51"
+        },
+        {
+          "id": "API_UNT_065",
+          "category": "Admin",
+          "description": "GET /api/v1/admin/audit-logs returns audit history [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 327,
+          "timestamp": "2026-12-21 11:53:52"
+        },
+        {
+          "id": "API_UNT_066",
+          "category": "Admin",
+          "description": "GET /api/v1/courses/registrations returns all registrations for admin [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 669,
+          "timestamp": "2026-12-21 11:53:52"
+        },
+        {
+          "id": "API_UNT_067",
+          "category": "Mentor",
+          "description": "GET /api/v1/mentor/reports returns mentor report summary [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 419,
+          "timestamp": "2026-12-21 11:53:53"
+        },
+        {
+          "id": "API_UNT_068",
+          "category": "HOD",
+          "description": "GET /api/v1/hod/faculty returns department faculty list [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 333,
+          "timestamp": "2026-12-21 11:53:53"
+        },
+        {
+          "id": "API_UNT_069",
+          "category": "HOD",
+          "description": "GET /api/v1/hod/students returns department students list [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 853,
+          "timestamp": "2026-12-21 11:53:54"
+        },
+        {
+          "id": "API_UNT_070",
+          "category": "HOD",
+          "description": "GET /api/v1/hod/attendance-report returns department attendance report [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 516,
+          "timestamp": "2026-12-21 11:53:55"
+        },
+        {
+          "id": "API_UNT_071",
+          "category": "Principal",
+          "description": "GET /api/v1/principal/detailed-analytics returns detailed analytics [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 1916,
+          "timestamp": "2026-12-21 11:53:57"
+        },
+        {
+          "id": "API_UNT_072",
+          "category": "Principal",
+          "description": "GET /api/v1/principal/departments returns departments overview [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 1416,
+          "timestamp": "2026-12-21 11:53:58"
+        },
+        {
+          "id": "API_UNT_073",
+          "category": "Principal",
+          "description": "GET /api/v1/principal/security-logs returns campus security logs [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 471,
+          "timestamp": "2026-12-21 11:53:58"
+        },
+        {
+          "id": "API_UNT_074",
+          "category": "Principal",
+          "description": "GET /api/v1/principal/leave-requests returns institution leaves [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 249,
+          "timestamp": "2026-12-21 11:53:59"
+        },
+        {
+          "id": "API_UNT_075",
+          "category": "Security",
+          "description": "GET /api/v1/security/logs returns gate scan logs [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 484,
+          "timestamp": "2026-12-21 11:53:59"
+        },
+        {
+          "id": "API_UNT_076",
+          "category": "Security",
+          "description": "GET /api/v1/security/active-permissions returns active passes [HTTP 200]",
+          "status": "PASS",
+          "durationMs": 498,
+          "timestamp": "2026-12-21 11:54:00"
+        },
+        {
+          "id": "API_UNT_077",
+          "category": "Course & Registration Sync",
+          "description": "Faculty creates course POST /api/v1/courses [HTTP 201]",
+          "status": "PASS",
+          "durationMs": 532,
+          "timestamp": "2026-12-21 11:54:00"
+        },
+        {
+          "id": "API_UNT_078",
+          "category": "Course & Registration Sync",
+          "description": "Student registers for course POST /api/v1/courses/:id/register [HTTP 201]",
+          "status": "PASS",
+          "durationMs": 647,
+          "timestamp": "2026-12-21 11:54:01"
+        },
+        {
+          "id": "API_UNT_079",
+          "category": "Course & Registration Sync",
+          "description": "Duplicate pending registration is rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 468,
+          "timestamp": "2026-12-21 11:54:02"
+        },
+        {
+          "id": "API_UNT_080",
+          "category": "Course & Registration Sync",
+          "description": "Faculty sees pending student registration",
+          "status": "PASS",
+          "durationMs": 754,
+          "timestamp": "2026-12-21 11:54:02"
+        },
+        {
+          "id": "API_UNT_081",
+          "category": "Course & Registration Sync",
+          "description": "Admin sees pendingCount=1 on newly registered course",
+          "status": "PASS",
+          "durationMs": 329,
+          "timestamp": "2026-12-21 11:54:03"
+        },
+        {
+          "id": "API_UNT_082",
+          "category": "Course & Registration Sync",
+          "description": "Faculty approves registration PATCH /api/v1/courses/registrations/:id/review",
+          "status": "PASS",
+          "durationMs": 601,
+          "timestamp": "2026-12-21 11:54:03"
+        },
+        {
+          "id": "API_UNT_083",
+          "category": "Course & Registration Sync",
+          "description": "Approved student appears in faculty attendance roster",
+          "status": "FAIL",
+          "durationMs": 15016,
+          "timestamp": "2026-12-21 11:54:18"
+        },
+        {
+          "id": "API_UNT_084",
+          "category": "Attendance Workflow",
+          "description": "Faculty creates attendance session POST /api/v1/attendance/sessions",
+          "status": "FAIL",
+          "durationMs": 15017,
+          "timestamp": "2026-12-21 11:54:33"
+        },
+        {
+          "id": "API_UNT_085",
+          "category": "Attendance Workflow",
+          "description": "Bulk save deduplicates payload & persists present count (1P/0A)",
+          "status": "FAIL",
+          "durationMs": 15018,
+          "timestamp": "2026-12-21 11:54:48"
+        },
+        {
+          "id": "API_UNT_086",
+          "category": "Attendance Workflow",
+          "description": "Today activity returns accurate counts (1 student, 1P/0A)",
+          "status": "FAIL",
+          "durationMs": 15018,
+          "timestamp": "2026-12-21 11:55:03"
+        },
+        {
+          "id": "API_UNT_087",
+          "category": "Attendance Workflow",
+          "description": "Student portal attendance syncs to 100% [pct=undefined%]",
+          "status": "FAIL",
+          "durationMs": 15003,
+          "timestamp": "2026-12-21 11:55:18"
+        },
+        {
+          "id": "API_UNT_088",
+          "category": "Attendance Workflow",
+          "description": "Editing attendance updates to absent without duplicates (0P/1A)",
+          "status": "FAIL",
+          "durationMs": 15011,
+          "timestamp": "2026-12-21 11:55:33"
+        },
+        {
+          "id": "API_UNT_089",
+          "category": "Attendance Workflow",
+          "description": "Student portal attendance updates to 0% after edit [pct=undefined%]",
+          "status": "FAIL",
+          "durationMs": 15012,
+          "timestamp": "2026-12-21 11:55:48"
+        },
+        {
+          "id": "API_UNT_090",
+          "category": "Attendance Workflow",
+          "description": "Faculty GET /api/v1/attendance/student/:id returns student attendance",
+          "status": "FAIL",
+          "durationMs": 15008,
+          "timestamp": "2026-12-21 11:56:03"
+        }
+      ]
+    },
+    {
+      "key": "validation",
+      "name": "Validation Tests",
+      "rows": [
+        {
+          "id": "VAL_TST_001",
+          "category": "Login Validation",
+          "description": "Empty login payload rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 11,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_002",
+          "category": "Login Validation",
+          "description": "Malformed email \"test@domain\" rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 6,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_003",
+          "category": "Login Validation",
+          "description": "Blank password rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 3,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_004",
+          "category": "Login Validation",
+          "description": "Invalid role enum \"superboss\" rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 4,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_005",
+          "category": "Injection Safety",
+          "description": "NoSQL operator injection in email rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 5,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_006",
+          "category": "Injection Safety",
+          "description": "SQL-style injection string rejected cleanly (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 6,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_007",
+          "category": "Injection Safety",
+          "description": "XSS script tag in email rejected cleanly (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 4,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_008",
+          "category": "Registration Validation",
+          "description": "Empty student registration rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 14,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_009",
+          "category": "Registration Validation",
+          "description": "Student registration with non-Saveetha email rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 6,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_010",
+          "category": "Registration Validation",
+          "description": "Student registration with weak password rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 4,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_011",
+          "category": "Registration Validation",
+          "description": "Student registration with invalid year=9 rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 5,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_012",
+          "category": "Registration Validation",
+          "description": "Student registration with invalid semester=12 rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 5,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_013",
+          "category": "Registration Validation",
+          "description": "Student registration with invalid ObjectId departmentId rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 4,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_014",
+          "category": "Registration Validation",
+          "description": "Empty staff registration rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 5,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_015",
+          "category": "Registration Validation",
+          "description": "Admin self-registration blocked (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 3,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_016",
+          "category": "Registration Validation",
+          "description": "Faculty registration missing designation rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 6,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_017",
+          "category": "Registration Validation",
+          "description": "Security registration missing securityId rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 5,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_018",
+          "category": "OTP Validation",
+          "description": "Verify OTP with 3 digits rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 4,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_019",
+          "category": "OTP Validation",
+          "description": "Verify OTP with invalid type rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 3,
+          "timestamp": "2026-12-21 11:56:03"
+        },
+        {
+          "id": "VAL_TST_020",
+          "category": "OTP Validation",
+          "description": "Verify OTP for unknown user returns HTTP 404 [HTTP 0]",
+          "status": "FAIL",
+          "durationMs": 15014,
+          "timestamp": "2026-12-21 11:56:18"
+        },
+        {
+          "id": "VAL_TST_021",
+          "category": "OTP Validation",
+          "description": "Resend OTP invalid type rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 11,
+          "timestamp": "2026-12-21 11:56:18"
+        },
+        {
+          "id": "VAL_TST_022",
+          "category": "Password Reset Validation",
+          "description": "Forgot password invalid email rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 4,
+          "timestamp": "2026-12-21 11:56:18"
+        },
+        {
+          "id": "VAL_TST_023",
+          "category": "Password Reset Validation",
+          "description": "Reset password short password rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 5,
+          "timestamp": "2026-12-21 11:56:18"
+        },
+        {
+          "id": "VAL_TST_024",
+          "category": "Password Reset Validation",
+          "description": "Reset password invalid OTP rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 3874,
+          "timestamp": "2026-12-21 11:56:22"
+        },
+        {
+          "id": "VAL_TST_025",
+          "category": "Refresh Token Validation",
+          "description": "Refresh token missing body rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:56:22"
+        },
+        {
+          "id": "VAL_TST_026",
+          "category": "Refresh Token Validation",
+          "description": "Refresh token malformed string rejected (HTTP 401) [HTTP 401]",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:56:22"
+        },
+        {
+          "id": "VAL_TST_027",
+          "category": "Attendance Validation",
+          "description": "Create session with invalid courseId rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 646,
+          "timestamp": "2026-12-21 11:56:23"
+        },
+        {
+          "id": "VAL_TST_028",
+          "category": "Attendance Validation",
+          "description": "Create session with sessionNumber=0 rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 733,
+          "timestamp": "2026-12-21 11:56:24"
+        },
+        {
+          "id": "VAL_TST_029",
+          "category": "Attendance Validation",
+          "description": "Create session with invalid date rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 535,
+          "timestamp": "2026-12-21 11:56:24"
+        },
+        {
+          "id": "VAL_TST_030",
+          "category": "Attendance Validation",
+          "description": "Bulk mark empty records array rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 329,
+          "timestamp": "2026-12-21 11:56:25"
+        },
+        {
+          "id": "VAL_TST_031",
+          "category": "Attendance Validation",
+          "description": "Bulk mark invalid status \"late\" rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 841,
+          "timestamp": "2026-12-21 11:56:25"
+        },
+        {
+          "id": "VAL_TST_032",
+          "category": "Attendance Validation",
+          "description": "Single mark invalid studentId rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 1478,
+          "timestamp": "2026-12-21 11:56:27"
+        },
+        {
+          "id": "VAL_TST_033",
+          "category": "Course Validation",
+          "description": "Create course missing required fields rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 1456,
+          "timestamp": "2026-12-21 11:56:28"
+        },
+        {
+          "id": "VAL_TST_034",
+          "category": "Course Validation",
+          "description": "Get course by malformed ID rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:56:28"
+        },
+        {
+          "id": "VAL_TST_035",
+          "category": "Course Validation",
+          "description": "Review registration with invalid status rejected (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 1199,
+          "timestamp": "2026-12-21 11:56:30"
+        },
+        {
+          "id": "VAL_TST_036",
+          "category": "Security Validation",
+          "description": "QR scan with missing/empty token rejected (valid=false) [HTTP 200, valid=false]",
+          "status": "PASS",
+          "durationMs": 4469,
+          "timestamp": "2026-12-21 11:56:34"
+        },
+        {
+          "id": "VAL_TST_037",
+          "category": "Security Validation",
+          "description": "QR scan with forged token rejected cleanly (valid=false) [HTTP 200, valid=false]",
+          "status": "PASS",
+          "durationMs": 2535,
+          "timestamp": "2026-12-21 11:56:37"
+        },
+        {
+          "id": "VAL_TST_038",
+          "category": "JSON Payload Validation",
+          "description": "Malformed JSON body rejected cleanly (HTTP 400) [HTTP 400]",
+          "status": "PASS",
+          "durationMs": 5,
+          "timestamp": "2026-12-21 11:56:37"
+        },
+        {
+          "id": "VAL_TST_039",
+          "category": "Database Schema & Indexes",
+          "description": "registrations has partial unique index student_1_slot_1 (slot=$type:objectId)",
+          "status": "PASS",
+          "durationMs": 132,
+          "timestamp": "2026-12-21 11:56:38"
+        },
+        {
+          "id": "VAL_TST_040",
+          "category": "Database Schema & Indexes",
+          "description": "attendancerecords enforces unique (session, student) index",
+          "status": "PASS",
+          "durationMs": 105,
+          "timestamp": "2026-12-21 11:56:38"
+        },
+        {
+          "id": "VAL_TST_041",
+          "category": "Database Schema & Indexes",
+          "description": "users enforces unique email index",
+          "status": "PASS",
+          "durationMs": 399,
+          "timestamp": "2026-12-21 11:56:39"
+        },
+        {
+          "id": "VAL_TST_042",
+          "category": "Database Schema & Indexes",
+          "description": "students enforces unique userId and registerNumber indexes",
+          "status": "PASS",
+          "durationMs": 164,
+          "timestamp": "2026-12-21 11:56:39"
+        }
+      ]
+    },
+    {
+      "key": "load",
+      "name": "Load Testing - Performance",
+      "rows": [
+        {
+          "id": "PERF_LOD_001",
+          "category": "Concurrent User Simulation",
+          "description": "GET /health burst - low load (10 concurrent requests) [10/10 OK, avg=9ms, p95=10ms, rps=909.1]",
+          "status": "PASS",
+          "durationMs": 11,
+          "timestamp": "2026-12-21 11:56:39"
+        },
+        {
+          "id": "PERF_LOD_002",
+          "category": "Concurrent User Simulation",
+          "description": "GET /health burst - medium load (50 concurrent requests) [50/50 OK, avg=24ms, p95=30ms, rps=1428.6]",
+          "status": "PASS",
+          "durationMs": 35,
+          "timestamp": "2026-12-21 11:56:39"
+        },
+        {
+          "id": "PERF_LOD_003",
+          "category": "Concurrent User Simulation",
+          "description": "GET /health burst - high load (100 concurrent requests) [100/100 OK, avg=36ms, p95=43ms, rps=1886.8]",
+          "status": "PASS",
+          "durationMs": 53,
+          "timestamp": "2026-12-21 11:56:39"
+        },
+        {
+          "id": "PERF_LOD_004",
+          "category": "Concurrent User Simulation",
+          "description": "GET /api/health burst - 50 concurrent (50 concurrent requests) [50/50 OK, avg=12ms, p95=22ms, rps=2083.3]",
+          "status": "PASS",
+          "durationMs": 24,
+          "timestamp": "2026-12-21 11:56:39"
+        },
+        {
+          "id": "PERF_LOD_005",
+          "category": "Concurrent User Simulation",
+          "description": "GET /api/v1/auth/departments-programs - 10 concurrent DB reads (10 concurrent requests) [10/10 OK, avg=460ms, p95=805ms, rps=12.4]",
+          "status": "PASS",
+          "durationMs": 805,
+          "timestamp": "2026-12-21 11:56:40"
+        },
+        {
+          "id": "PERF_LOD_006",
+          "category": "Concurrent User Simulation",
+          "description": "GET /api/v1/auth/departments-programs - 25 concurrent DB reads (25 concurrent requests) [25/25 OK, avg=1015ms, p95=1519ms, rps=16.4]",
+          "status": "PASS",
+          "durationMs": 1520,
+          "timestamp": "2026-12-21 11:56:41"
+        },
+        {
+          "id": "PERF_LOD_007",
+          "category": "Concurrent User Simulation",
+          "description": "GET /api/v1/courses - 10 concurrent authenticated reads (10 concurrent requests) [10/10 OK, avg=938ms, p95=1641ms, rps=6.1]",
+          "status": "PASS",
+          "durationMs": 1641,
+          "timestamp": "2026-12-21 11:56:43"
+        },
+        {
+          "id": "PERF_LOD_008",
+          "category": "Concurrent User Simulation",
+          "description": "GET /api/v1/admin/dashboard - 10 concurrent aggregate stats (10 concurrent requests) [10/10 OK, avg=873ms, p95=1433ms, rps=7]",
+          "status": "PASS",
+          "durationMs": 1435,
+          "timestamp": "2026-12-21 11:56:44"
+        },
+        {
+          "id": "PERF_LOD_009",
+          "category": "Concurrent User Simulation",
+          "description": "GET /api/v1/attendance/my - 10 concurrent student reads (10 concurrent requests) [10/10 OK, avg=607ms, p95=692ms, rps=14.4]",
+          "status": "PASS",
+          "durationMs": 693,
+          "timestamp": "2026-12-21 11:56:45"
+        },
+        {
+          "id": "PERF_LOD_010",
+          "category": "Concurrent User Simulation",
+          "description": "GET /api/v1/notifications - 10 concurrent reads (10 concurrent requests) [10/10 OK, avg=295ms, p95=370ms, rps=27]",
+          "status": "PASS",
+          "durationMs": 371,
+          "timestamp": "2026-12-21 11:56:46"
+        },
+        {
+          "id": "PERF_LOD_011",
+          "category": "Memory Stability",
+          "description": "Server health & responsiveness stable after concurrent bursts [HTTP 200, uptime=249s]",
+          "status": "PASS",
+          "durationMs": 2,
+          "timestamp": "2026-12-21 11:56:46"
+        }
+      ]
+    }
+  ]
+}

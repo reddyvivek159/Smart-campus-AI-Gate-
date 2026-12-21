@@ -1,7 +1,7 @@
 import { ALLOWED_EMAIL_DOMAINS } from '../types';
 
 export const validateEmailDomain = (email: string, role: string): boolean => {
-  if (role !== 'student' && role !== 'faculty') return true;
+  if (!['student', 'faculty', 'mentor', 'hod'].includes(role)) return true;
   const domain = email.split('@')[1]?.toLowerCase();
   return ALLOWED_EMAIL_DOMAINS.includes(domain);
 };

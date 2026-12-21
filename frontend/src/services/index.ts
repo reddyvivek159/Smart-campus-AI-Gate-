@@ -33,6 +33,11 @@ export const leaveService = {
 export const courseService = {
   getAll: (params?: Record<string, string>) => api.get('/courses', { params }),
   getMyCourses: () => api.get('/courses/my-courses'),
+  getMyRegistrations: () => api.get('/courses/my-registrations'),
+  getCourseRegistrations: (params?: Record<string, string>) => api.get('/courses/registrations', { params }),
+  registerForCourse: (courseId: string) => api.post(`/courses/${courseId}/register`),
+  reviewRegistration: (regId: string, status: string, remarks?: string) =>
+    api.patch(`/courses/registrations/${regId}/review`, { status, remarks }),
   create: (data: Record<string, unknown>) => api.post('/courses', data),
   update: (id: string, data: Record<string, unknown>) => api.put(`/courses/${id}`, data),
   delete: (id: string) => api.delete(`/courses/${id}`),
@@ -51,6 +56,7 @@ export const slotService = {
 
 export const attendanceService = {
   getMyAttendance: () => api.get('/attendance/my'),
+  getTodayActivity: () => api.get('/attendance/today-activity'),
   getSessions: (courseId: string) => api.get(`/attendance/sessions/course/${courseId}`),
   getSessionRecords: (sessionId: string) => api.get(`/attendance/sessions/${sessionId}/records`),
   createSession: (data: Record<string, unknown>) => api.post('/attendance/sessions', data),
@@ -128,6 +134,7 @@ export const hodService = {
 
 export const principalService = {
   getAnalytics: () => api.get('/principal/analytics'),
+  getDetailedAnalytics: () => api.get('/principal/detailed-analytics'),
   getDepartments: () => api.get('/principal/departments'),
   getSecurityLogs: () => api.get('/principal/security-logs'),
   getLeaveRequests: () => api.get('/principal/leave-requests'),

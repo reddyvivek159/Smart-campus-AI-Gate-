@@ -33,4 +33,8 @@ const qrPassSchema = new Schema<IQRPass>(
   { timestamps: true }
 );
 
+qrPassSchema.index({ token: 1 });                         // scan lookup — CRITICAL
+qrPassSchema.index({ expiresAt: 1, isUsed: 1 });         // active pass queries
+qrPassSchema.index({ student: 1, expiresAt: 1 });        // student active passes
+
 export const QRPass = mongoose.model<IQRPass>('QRPass', qrPassSchema);

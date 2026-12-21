@@ -17,8 +17,8 @@ export const registerStudentValidator = [
   body('year').isInt({ min: 1, max: 5 }).withMessage('Year must be between 1 and 5'),
   body('semester').isInt({ min: 1, max: 8 }).withMessage('Semester must be between 1 and 8'),
   body('section').trim().notEmpty().withMessage('Section is required'),
-  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
-  body('parentEmail').isEmail().normalizeEmail().withMessage('Valid parent email is required'),
+  body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid email is required'),
+  body('parentEmail').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid parent email is required'),
   body('parentPhone').trim().notEmpty().withMessage('Parent phone is required'),
   body('phone').optional().trim().isLength({ min: 10 }).withMessage('Valid mobile number is required'),
   body('dateOfBirth').optional().isISO8601().withMessage('Valid date of birth is required'),
@@ -29,7 +29,7 @@ export const registerStaffPublicValidator = [
   body('role')
     .isIn(staffRoles)
     .withMessage('Valid staff role is required'),
-  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid email is required'),
   body('password').isLength({ min: 8 }).withMessage('Password must be at least 8 characters'),
   body('name').trim().notEmpty().withMessage('Name is required'),
   body('employeeId')
@@ -57,7 +57,7 @@ export const registerStaffValidator = [
   body('role')
     .isIn(Object.values(UserRole))
     .withMessage('Valid role is required'),
-  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid email is required'),
   body('password').isLength({ min: 8 }).withMessage('Password must be at least 8 characters'),
   body('employeeId').optional().trim().notEmpty(),
   body('name').optional().trim().notEmpty(),
@@ -67,7 +67,7 @@ export const registerStaffValidator = [
 ];
 
 export const verifyOtpValidator = [
-  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid email is required'),
   body('otp').isLength({ min: 6, max: 6 }).withMessage('OTP must be 6 digits'),
   body('type')
     .isIn(['student_email', 'parent_email', 'staff_email', 'password_reset'])
@@ -75,14 +75,14 @@ export const verifyOtpValidator = [
 ];
 
 export const resendOtpValidator = [
-  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid email is required'),
   body('type')
     .isIn(['student_email', 'parent_email', 'staff_email', 'password_reset'])
     .withMessage('Valid OTP type is required'),
 ];
 
 export const loginValidator = [
-  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid email is required'),
   body('password').notEmpty().withMessage('Password is required'),
   body('role').isIn(Object.values(UserRole)).withMessage('Valid role is required'),
 ];
@@ -92,11 +92,11 @@ export const refreshTokenValidator = [
 ];
 
 export const forgotPasswordValidator = [
-  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid email is required'),
 ];
 
 export const resetPasswordValidator = [
-  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid email is required'),
   body('otp').isLength({ min: 6, max: 6 }).withMessage('OTP must be 6 digits'),
   body('newPassword').isLength({ min: 8 }).withMessage('Password must be at least 8 characters'),
 ];

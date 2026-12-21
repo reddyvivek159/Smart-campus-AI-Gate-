@@ -4,9 +4,10 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '@/store/authStore';
 import { notificationService } from '@/services';
 import { showNotificationPopup } from '@/store/toastStore';
+import { setSocket } from '@/lib/socket';
+import { getSocketUrl } from '@/services/api';
 
-const socketBaseUrl =
-  import.meta.env.VITE_API_URL?.replace(/\/api\/v1\/?$/, '') || 'http://localhost:5000';
+const socketBaseUrl = getSocketUrl();
 
 export function NotificationListener() {
   const accessToken = useAuthStore((s) => s.accessToken);
@@ -63,22 +64,70 @@ export function NotificationListener() {
 
     seedSeen();
 
-    const socket = io(socketBaseUrl, {
+    const socket = io(socketBaseUrl || undefined, {
       auth: { token: accessToken },
       transports: ['websocket', 'polling'],
       reconnection: true,
     });
 
+    const invalidateAttendance = () => {
+      queryClient.invalidateQueries({ queryKey: ['today-activity'] });
+      queryClient.invalidateQueries({ queryKey: ['my-attendance'] });
+      queryClient.invalidateQueries({ queryKey: ['attendance'] });
+      queryClient.invalidateQueries({ queryKey: ['attendance-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['session-records'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['hod-analytics'] });
+      queryClient.invalidateQueries({ queryKey: ['principal-analytics'] });
+      queryClient.invalidateQueries({ queryKey: ['principal-detailed-analytics'] });
+      queryClient.invalidateQueries({ queryKey: ['mentor-report'] });
+      queryClient.invalidateQueries({ queryKey: ['mentor-students'] });
+      queryClient.invalidateQueries({ queryKey: ['faculty-stats'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-dashboard'] });
+    };
+
+    const invalidateRegistrations = () => {
+      queryClient.invalidateQueries({ queryKey: ['my-course-registrations'] });
+      queryClient.invalidateQueries({ queryKey: ['my-courses'] });
+      queryClient.invalidateQueries({ queryKey: ['all-courses'] });
+      queryClient.invalidateQueries({ queryKey: ['faculty-course-registrations'] });
+      queryClient.invalidateQueries({ queryKey: ['attendance-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-registrations'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-courses'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-dashboard'] });
+    };
+
+    const invalidateCourses = () => {
+      queryClient.invalidateQueries({ queryKey: ['all-courses'] });
+      queryClient.invalidateQueries({ queryKey: ['my-courses'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-courses'] });
+      queryClient.invalidateQueries({ queryKey: ['faculty-course-registrations'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-registrations'] });
+    };
+
+    const invalidateTimetable = () => {
+      queryClient.invalidateQueries({ queryKey: ['timetable'] });
+      queryClient.invalidateQueries({ queryKey: ['timetable-today'] });
+    };
+
     socket.on('notification', handleIncoming);
+    socket.on('attendanceMarked', invalidateAttendance);
+    socket.on('attendanceUpdated', invalidateAttendance);
+    socket.on('courseRegistrationCreated', invalidateRegistrations);
+    socket.on('courseRegistrationUpdated', invalidateRegistrations);
+    socket.on('coursesUpdated', invalidateCourses);
+    socket.on('timetableUpdated', invalidateTimetable);
 
     socket.on('announcement', (a: { title?: string; content?: string }) => {
       if (a?.title) {
         showNotificationPopup('New announcement', a.content || a.title);
         queryClient.invalidateQueries({ queryKey: ['home-announcements'] });
+        queryClient.invalidateQueries({ queryKey: ['announcements'] });
       }
     });
 
     socketRef.current = socket;
+    setSocket(socket);
 
     const poll = setInterval(async () => {
       if (!initialized.current) return;
@@ -90,7 +139,10 @@ export function NotificationListener() {
             seenIds.current.add(n._id);
             showNotificationPopup(n.title, n.message, n.link);
             if (n.category === 'attendance') {
-              queryClient.invalidateQueries({ queryKey: ['my-attendance'] });
+              invalidateAttendance();
+            }
+            if (n.category === 'courses') {
+              invalidateRegistrations();
             }
           }
         });
@@ -103,8 +155,16 @@ export function NotificationListener() {
     return () => {
       clearInterval(poll);
       socket.off('notification', handleIncoming);
+      socket.off('attendanceMarked', invalidateAttendance);
+      socket.off('attendanceUpdated', invalidateAttendance);
+      socket.off('courseRegistrationCreated', invalidateRegistrations);
+      socket.off('courseRegistrationUpdated', invalidateRegistrations);
+      socket.off('coursesUpdated', invalidateCourses);
+      socket.off('timetableUpdated', invalidateTimetable);
+      socket.off('announcement');
       socket.disconnect();
       socketRef.current = null;
+      setSocket(null);
     };
   }, [accessToken, user, queryClient]);
 

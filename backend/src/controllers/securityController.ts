@@ -9,20 +9,30 @@ export const scanQR = async (req: Request, res: Response): Promise<void> => {
     const token = req.body.token;
     const result = await validateQRPass(token);
 
+    // Determine log action:
+    // - 'entry'         → first-time valid scan  (counts as Today Entries)
+    // - 'scan_duplicate' → pass already scanned  (does NOT count as entry)
+    // - 'scan_invalid'  → invalid/expired/denied
+    const action =
+      result.alreadyScanned ? 'scan_duplicate' :
+      result.valid          ? 'entry' :
+                              'scan_invalid';
+
     await SecurityLog.create({
       securityId: security?._id,
-      qrPassId: result.pass?._id,
-      studentId: result.student?._id,
-      action: result.valid ? 'scan_valid' : 'scan_invalid',
-      result: result.valid ? 'granted' : 'denied',
-      details: result.message,
-      ipAddress: req.ip,
+      qrPassId:   result.pass?._id,
+      studentId:  result.student?._id,
+      action,
+      result:     result.valid ? 'granted' : 'denied',
+      details:    result.message,
+      ipAddress:  req.ip,
     });
 
     res.json({
-      success: true,
-      valid: result.valid,
-      message: result.message,
+      success:        true,
+      valid:          result.valid,
+      alreadyScanned: result.alreadyScanned ?? false,
+      message:        result.message,
       student: result.student
         ? { fullName: result.student.fullName, registerNumber: result.student.registerNumber }
         : undefined,
@@ -60,15 +70,16 @@ export const getSecurityDashboard = async (_req: Request, res: Response): Promis
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const logs = await SecurityLog.find({ createdAt: { $gte: today } });
-    const exits = logs.filter((l) => l.action === 'exit').length;
-    const entries = logs.filter((l) => l.action === 'entry').length;
+    const exits      = logs.filter((l) => l.action === 'exit').length;
+    const entries    = logs.filter((l) => l.action === 'entry').length;
+    const violations = logs.filter((l) => l.result === 'denied').length;
     const activePasses = await QRPass.countDocuments({ expiresAt: { $gt: new Date() }, isUsed: false });
     res.json({
       success: true,
       exits,
       entries,
       activePasses,
-      violations: logs.filter((l) => l.result === 'denied').length,
+      violations,
     });
   } catch {
     res.status(500).json({ success: false, message: 'Failed' });

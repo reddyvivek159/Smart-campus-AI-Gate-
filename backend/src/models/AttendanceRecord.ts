@@ -25,5 +25,9 @@ const attendanceRecordSchema = new Schema<IAttendanceRecord>(
 );
 
 attendanceRecordSchema.index({ session: 1, student: 1 }, { unique: true });
+attendanceRecordSchema.index({ student: 1, course: 1 });    // course attendance summary
+attendanceRecordSchema.index({ course: 1, status: 1 });     // status filter per course
+attendanceRecordSchema.index({ student: 1, status: 1 });    // student attendance %
+attendanceRecordSchema.index({ createdAt: -1 });            // date range queries
 
 export const AttendanceRecord = mongoose.model<IAttendanceRecord>('AttendanceRecord', attendanceRecordSchema);

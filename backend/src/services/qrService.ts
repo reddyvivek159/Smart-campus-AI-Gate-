@@ -50,10 +50,12 @@ export const generateQRPass = async (leaveRequestId: string): Promise<{ pass: ty
 
 export const validateQRPass = async (token: string): Promise<{
   valid: boolean;
+  alreadyScanned?: boolean;
   message: string;
   pass?: typeof QRPass.prototype;
   student?: typeof Student.prototype;
 }> => {
+  // First verify the pass exists and is not expired — without modifying it
   const pass = await QRPass.findOne({ token }).populate({
     path: 'student',
     populate: [{ path: 'department' }, { path: 'userId', select: 'email status' }],
@@ -72,10 +74,32 @@ export const validateQRPass = async (token: string): Promise<{
     return { valid: false, message: 'Leave not approved' };
   }
 
+  // ── Atomic first-scan check using findOneAndUpdate ────────────────
+  // This prevents race conditions where two simultaneous scans both see isUsed=false
+  const atomicResult = await QRPass.findOneAndUpdate(
+    { _id: pass._id, isUsed: false },   // condition: only matches if NOT yet used
+    { $set: { isUsed: true, usedAt: new Date() } },
+    { new: true }
+  );
+
+  if (!atomicResult) {
+    // isUsed was already true — another request got here first
+    const scannedAt = pass.usedAt
+      ? new Date(pass.usedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })
+      : 'earlier';
+    return {
+      valid: false,
+      alreadyScanned: true,
+      message: `Already scanned at ${scannedAt}`,
+      pass,
+      student: pass.student as typeof Student.prototype,
+    };
+  }
+
   return {
     valid: true,
     message: 'Access granted',
-    pass,
+    pass: atomicResult,
     student: pass.student as typeof Student.prototype,
   };
 };

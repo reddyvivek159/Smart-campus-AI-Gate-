@@ -37,5 +37,7 @@ const userSchema = new Schema<IUser>(
 );
 
 userSchema.index({ role: 1, status: 1 });
+userSchema.index({ email: 1, role: 1 });          // login query optimization
+userSchema.index({ status: 1, createdAt: -1 });   // admin user filter
 
 export const User = mongoose.model<IUser>('User', userSchema);

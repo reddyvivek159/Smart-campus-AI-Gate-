@@ -8,8 +8,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { authService } from '@/services';
+import { API_URL } from '@/services/api';
 import { useAuthStore } from '@/store/authStore';
 import { getRoleLabel, getDashboardPath } from '@/lib/utils';
+import { getApiErrorMessage } from '@/lib/apiError';
 import { UserRole } from '@/types';
 import { GraduationCap, ArrowLeft } from 'lucide-react';
 
@@ -40,10 +42,15 @@ export default function LoginPage() {
     try {
       const res = await authService.login(data.email, data.password, role);
       setAuth(res.data.user, res.data.accessToken, res.data.refreshToken);
-      navigate(getDashboardPath(role));
+      navigate(getDashboardPath(res.data.user?.role || role));
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setError(msg || 'Login failed');
+      const axiosError = err as { response?: { data?: { message?: string } }; message?: string };
+      if (!axiosError.response || axiosError.message?.includes('Network Error')) {
+        const target = /^https?:\/\//i.test(API_URL) ? API_URL : 'the backend server (port 5000)';
+        setError(`Network Error: Cannot connect to server at ${target}. Ensure the backend is running and your network is connected.`);
+      } else {
+        setError(getApiErrorMessage(err, 'Login failed'));
+      }
     } finally {
       setLoading(false);
     }
@@ -52,13 +59,13 @@ export default function LoginPage() {
   if (!role) return null;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-sky-50 to-white p-4">
-      <Card className="w-full max-w-md border-sky-100 shadow-lg">
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+      <Card className="w-full max-w-md shadow-xl shadow-primary/10 border-border">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <GraduationCap className="h-6 w-6" />
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/30">
+            <GraduationCap className="h-7 w-7" />
           </div>
-          <CardTitle>{getRoleLabel(role)} Login</CardTitle>
+          <CardTitle className="text-2xl">{getRoleLabel(role)} Login</CardTitle>
           <CardDescription>Sign in to SMARTCAMPUS AI Portal</CardDescription>
         </CardHeader>
         <CardContent>
@@ -74,7 +81,7 @@ export default function LoginPage() {
               {errors.password && <p className="text-sm text-red-500 mt-1">{errors.password.message}</p>}
             </div>
             {pendingMessage && (
-              <p className="text-sm text-amber-800 bg-amber-50 p-3 rounded-md border border-amber-100">{pendingMessage}</p>
+              <p className="text-sm text-amber-300 bg-amber-500/10 p-3 rounded-md border border-amber-500/20">{pendingMessage}</p>
             )}
             {error && <p className="text-sm text-red-500 text-center">{error}</p>}
             <Button type="submit" className="w-full" disabled={loading}>
@@ -86,9 +93,11 @@ export default function LoginPage() {
               <ArrowLeft className="h-4 w-4" /> Back
             </Link>
             <div className="flex gap-3">
-              <Link to={role === 'student' ? '/register' : `/register/${role}`} className="text-primary hover:underline">
-                Register
-              </Link>
+              {role !== 'admin' && (
+                <Link to={role === 'student' ? '/register' : `/register/${role}`} className="text-primary hover:underline">
+                  Register
+                </Link>
+              )}
               <Link to="/forgot-password" className="text-primary hover:underline">Forgot password?</Link>
             </div>
           </div>

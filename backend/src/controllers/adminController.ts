@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { User, Student, Faculty, Mentor, HOD, Principal, Security, Admin, AuditLog } from '../models';
-import { UserRole, UserStatus } from '../types';
+import { User, Student, Faculty, Mentor, HOD, Principal, Security, Admin, AuditLog, Course, Registration, LeaveRequest } from '../models';
+import { UserRole, UserStatus, LeaveStatus } from '../types';
 import { logAudit } from '../middlewares/auditLog';
 import { paginate } from '../utils/helpers';
 
@@ -37,7 +37,21 @@ export const getUsers = async (req: Request, res: Response): Promise<void> => {
     if (role) filter.role = role;
     if (status) filter.status = status;
     if (search) {
-      filter.email = { $regex: search, $options: 'i' };
+      const regex = { $regex: search, $options: 'i' };
+      // Search profiles (Student, Faculty, etc.) for name/ID matches, then match their User IDs
+      const profileCollections = [Student, Faculty, Mentor, HOD, Principal, Security, Admin];
+      const matchedUserIdSets = await Promise.all(
+        profileCollections.map((Model) =>
+          (Model as typeof Student).find({
+            $or: [{ fullName: regex }, { name: regex }, { registerNumber: regex }, { employeeId: regex }],
+          }).distinct('userId')
+        )
+      );
+      const matchedUserIds = ([] as unknown[]).concat(...matchedUserIdSets);
+      filter.$or = [
+        { email: regex },
+        { _id: { $in: matchedUserIds } },
+      ];
     }
 
     const { skip, limit: lim } = paginate(page, limit);
@@ -104,6 +118,11 @@ export const updateUserStatus = async (req: Request, res: Response): Promise<voi
     }
 
     user.status = status;
+    // When activating an account, clear any login lock so the user isn't stuck
+    if (status === UserStatus.ACTIVE) {
+      user.lockUntil = undefined;
+      user.loginAttempts = 0;
+    }
     await user.save();
 
     await logAudit(req, `User status changed to ${status}`, 'user', user._id.toString(), { status });
@@ -180,11 +199,26 @@ export const getAuditLogs = async (req: Request, res: Response): Promise<void> =
 
 export const getDashboardStats = async (req: Request, res: Response): Promise<void> => {
   try {
-    const [totalUsers, totalStudents, totalFaculty, pendingUsers] = await Promise.all([
+    const [
+      totalUsers,
+      totalStudents,
+      totalFaculty,
+      pendingUsers,
+      pendingLeaves,
+      totalCourses,
+      pendingRegistrations,
+      approvedRegistrations,
+    ] = await Promise.all([
       User.countDocuments(),
       User.countDocuments({ role: UserRole.STUDENT }),
       User.countDocuments({ role: UserRole.FACULTY }),
       User.countDocuments({ status: UserStatus.PENDING }),
+      LeaveRequest.countDocuments({
+        status: { $in: [LeaveStatus.PENDING, LeaveStatus.UNDER_REVIEW, LeaveStatus.FACULTY_APPROVED, LeaveStatus.MENTOR_APPROVED] },
+      }),
+      Course.countDocuments({ isActive: true }),
+      Registration.countDocuments({ status: 'pending' }),
+      Registration.countDocuments({ status: 'approved' }),
     ]);
 
     res.json({
@@ -192,8 +226,11 @@ export const getDashboardStats = async (req: Request, res: Response): Promise<vo
       totalUsers,
       totalStudents,
       totalFaculty,
-      pendingLeaves: 0,
+      pendingLeaves,
       pendingUsers,
+      totalCourses,
+      pendingRegistrations,
+      approvedRegistrations,
     });
   } catch {
     res.status(500).json({ success: false, message: 'Failed to fetch stats' });
@@ -205,9 +242,16 @@ export const getAllUsers = getUsers;
 
 export const getMentors = async (_req: Request, res: Response): Promise<void> => {
   try {
-    const mentors = await Mentor.find()
+    // Only return mentors whose user account is active
+    const activeMentorUsers = await User.find({
+      role: UserRole.MENTOR,
+      status: UserStatus.ACTIVE,
+    }).distinct('_id');
+
+    const mentors = await Mentor.find({ userId: { $in: activeMentorUsers } })
       .populate('department', 'name code')
       .sort({ name: 1 });
+
     const list = mentors.map((m) => ({
       _id: m._id,
       name: m.name,
@@ -216,7 +260,8 @@ export const getMentors = async (_req: Request, res: Response): Promise<void> =>
       assignedCount: m.assignedStudents.length,
     }));
     res.json({ success: true, mentors: list });
-  } catch {
+  } catch (err) {
+    console.error('getMentors:', err);
     res.status(500).json({ success: false, message: 'Failed to fetch mentors' });
   }
 };

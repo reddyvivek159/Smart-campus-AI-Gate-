@@ -6,9 +6,9 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function getAttendanceColor(percentage: number): string {
-  if (percentage > 75) return 'text-green-600 bg-green-50 dark:bg-green-950 dark:text-green-400';
-  if (percentage >= 65) return 'text-orange-600 bg-orange-50 dark:bg-orange-950 dark:text-orange-400';
-  return 'text-red-600 bg-red-50 dark:bg-red-950 dark:text-red-400';
+  if (percentage > 75) return 'text-teal-400 bg-teal-500/15';
+  if (percentage >= 65) return 'text-orange-400 bg-orange-500/15';
+  return 'text-red-400 bg-red-500/15';
 }
 
 export function formatDate(date: string | Date): string {

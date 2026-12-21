@@ -25,6 +25,9 @@ const leaveQueryKeys = [
   ['my-leaves'],
   ['my-leaves-approved'],
   ['mentor-report'],
+  ['principal-analytics'],
+  ['principal-detailed-analytics'],
+  ['hod-analytics'],
 ] as const;
 
 export function RoleLeaveApprovals({ role, title }: { role: ApprovalRole; title: string }) {
@@ -44,11 +47,14 @@ export function RoleLeaveApprovals({ role, title }: { role: ApprovalRole; title:
   });
 
   const refreshLeaveQueries = async () => {
+    // Invalidate all leave-related queries so they refetch fresh data on next visit
     await Promise.all(
       leaveQueryKeys.map((key) =>
-        queryClient.refetchQueries({ queryKey: [...key], type: 'active' })
+        queryClient.invalidateQueries({ queryKey: [...key] })
       )
     );
+    // Force immediate refetch for the current role's query
+    await queryClient.refetchQueries({ queryKey: [...queryKey], type: 'active' });
   };
 
   const updateLeaveInCache = (
@@ -180,7 +186,7 @@ export function RoleLeaveApprovals({ role, title }: { role: ApprovalRole; title:
                       </Badge>
                     </div>
                     {review && (
-                      <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded text-sm flex gap-2">
+                      <div className="bg-primary/8 border border-primary/15 p-3 rounded text-sm flex gap-2">
                         <Brain className="h-4 w-4 shrink-0" />
                         <span>
                           AI: {review.recommendation} ({review.confidenceScore}%) — {review.explanation}

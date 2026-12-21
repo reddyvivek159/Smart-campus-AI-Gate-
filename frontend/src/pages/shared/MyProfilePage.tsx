@@ -189,8 +189,8 @@ export default function MyProfilePage() {
 
   return (
     <div className="max-w-5xl">
-      <h1 className="text-3xl font-normal text-slate-700 mb-4">My Profile</h1>
-      <hr className="border-slate-200 mb-8" />
+      <h1 className="text-3xl font-bold text-foreground mb-4">My Profile</h1>
+      <hr className="border-border mb-8" />
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr_auto] gap-10 items-start">
         <ProfileColumn items={fields.left} />
@@ -201,12 +201,12 @@ export default function MyProfilePage() {
             <img
               src={fields.photoUrl}
               alt={fields.displayName}
-              className="w-40 h-48 object-cover border border-slate-200 bg-slate-50"
+              className="w-40 h-48 object-cover rounded-xl border border-border bg-muted shadow-sm"
             />
           ) : (
-            <div className="w-40 h-48 border border-slate-200 bg-slate-100 flex flex-col items-center justify-center text-slate-400">
+            <div className="w-40 h-48 rounded-xl border border-border bg-muted flex flex-col items-center justify-center text-muted-foreground shadow-sm">
               <User className="h-12 w-12 mb-2" />
-              <span className="text-lg font-semibold text-slate-500">{initials}</span>
+              <span className="text-lg font-semibold">{initials}</span>
             </div>
           )}
         </div>

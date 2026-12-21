@@ -9,6 +9,7 @@ import {
   getStudentAttendance,
   getCourseAttendanceSummary,
   updateAttendanceRecord,
+  getTodayActivity,
 } from '../controllers/attendanceController';
 import { authenticate, authorize } from '../middlewares/auth';
 import { validate } from '../middlewares/validate';
@@ -29,6 +30,12 @@ const router = Router();
 router.use(authenticate);
 
 router.get('/my', authorize(UserRole.STUDENT), getMyAttendance);
+
+router.get(
+  '/today-activity',
+  authorize(UserRole.FACULTY, UserRole.ADMIN),
+  getTodayActivity
+);
 
 router.post(
   '/sessions',

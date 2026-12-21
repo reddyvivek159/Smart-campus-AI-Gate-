@@ -17,19 +17,19 @@ export function ToastContainer() {
           role="alert"
           className={cn(
             'pointer-events-auto toast-slide-in',
-            'rounded-xl border border-sky-200 bg-white shadow-lg p-4 flex gap-3'
+            'rounded-xl border border-border bg-card shadow-xl shadow-primary/10 p-4 flex gap-3'
           )}
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-600">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Bell className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-slate-900 text-sm">{toast.title}</p>
-            <p className="text-sm text-slate-600 mt-0.5 line-clamp-2">{toast.message}</p>
+            <p className="font-semibold text-foreground text-sm">{toast.title}</p>
+            <p className="text-sm text-muted-foreground mt-0.5 line-clamp-2">{toast.message}</p>
             {toast.link && (
               <button
                 type="button"
-                className="text-xs font-medium text-sky-600 hover:underline mt-2"
+                className="text-xs font-semibold text-primary hover:underline mt-2"
                 onClick={() => {
                   dismiss(toast.id);
                   navigate(toast.link!);
@@ -41,7 +41,7 @@ export function ToastContainer() {
           </div>
           <button
             type="button"
-            className="shrink-0 text-slate-400 hover:text-slate-600"
+            className="shrink-0 text-muted-foreground hover:text-foreground transition-colors"
             onClick={() => dismiss(toast.id)}
             aria-label="Dismiss"
           >

@@ -14,22 +14,22 @@ const roles: {
   color: string;
   canRegister: boolean;
 }[] = [
-  { role: 'student', title: 'Student', description: 'Courses, attendance, leave & QR passes', icon: GraduationCap, color: 'bg-sky-500', canRegister: true },
-  { role: 'faculty', title: 'Faculty', description: 'Courses, attendance & approvals', icon: BookOpen, color: 'bg-indigo-500', canRegister: true },
-  { role: 'mentor', title: 'Mentor', description: 'Mentees & leave approvals', icon: Users, color: 'bg-violet-500', canRegister: true },
-  { role: 'hod', title: 'HOD', description: 'Department analytics', icon: UserCog, color: 'bg-purple-500', canRegister: true },
-  { role: 'principal', title: 'Principal', description: 'Institution operations', icon: Crown, color: 'bg-amber-500', canRegister: true },
-  { role: 'security', title: 'Security', description: 'QR gate verification', icon: ScanLine, color: 'bg-emerald-500', canRegister: true },
-  { role: 'admin', title: 'Admin', description: 'Users & system setup', icon: Shield, color: 'bg-rose-500', canRegister: false },
+  { role: 'student',   title: 'Student',   description: 'Courses, attendance, leave & QR passes', icon: GraduationCap, color: 'bg-primary',         canRegister: true  },
+  { role: 'faculty',   title: 'Faculty',   description: 'Courses, attendance & approvals',         icon: BookOpen,      color: 'bg-indigo-500',      canRegister: true  },
+  { role: 'mentor',    title: 'Mentor',    description: 'Mentees & leave approvals',               icon: Users,         color: 'bg-violet-500',      canRegister: true  },
+  { role: 'hod',       title: 'HOD',       description: 'Department analytics',                    icon: UserCog,       color: 'bg-purple-500',      canRegister: true  },
+  { role: 'principal', title: 'Principal', description: 'Institution operations',                  icon: Crown,         color: 'bg-amber-500',       canRegister: true  },
+  { role: 'security',  title: 'Security',  description: 'QR gate verification',                    icon: ScanLine,      color: 'bg-teal-500',        canRegister: true  },
+  { role: 'admin',     title: 'Admin',     description: 'Users & system setup',                    icon: Shield,        color: 'bg-rose-500',        canRegister: false },
 ];
 
 export default function PortalPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-50 via-white to-indigo-50">
-      <header className="border-b border-sky-100 bg-white/90 backdrop-blur sticky top-0 z-10">
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-border bg-card/90 backdrop-blur sticky top-0 z-10 shadow-sm shadow-primary/5">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <Link to="/" className="flex items-center gap-2 text-foreground">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/30">
               <GraduationCap className="h-6 w-6" />
             </div>
             <span className="font-bold text-lg">SMARTCAMPUS AI</span>
@@ -52,7 +52,10 @@ export default function PortalPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 max-w-6xl mx-auto">
           {roles.map(({ role, title, description, icon: Icon, color, canRegister }) => (
-            <Card key={role} className="h-full border-sky-100 shadow-sm hover:shadow-md transition-shadow bg-white">
+            <Card
+              key={role}
+              className="h-full border-border shadow-sm hover:shadow-md hover:shadow-primary/10 hover:-translate-y-0.5 transition-all duration-200 bg-card"
+            >
               <CardHeader>
                 <div className={`w-12 h-12 rounded-xl ${color} flex items-center justify-center text-white mb-2 shadow-sm`}>
                   <Icon className="h-6 w-6" />
@@ -60,7 +63,7 @@ export default function PortalPage() {
                 <CardTitle className="text-lg">{title}</CardTitle>
                 <CardDescription>{description}</CardDescription>
               </CardHeader>
-              <CardContent className="flex flex-col gap-5">
+              <CardContent className="flex flex-col gap-2">
                 <Link to={`/login/${role}`} className="block">
                   <Button className="w-full" size="sm">Login</Button>
                 </Link>

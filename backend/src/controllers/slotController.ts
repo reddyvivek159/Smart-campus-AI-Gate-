@@ -5,6 +5,7 @@ import {
 import { SlotStatus, UserRole } from '../types';
 import { getFacultyProfile, getStudentProfile } from '../utils/profileHelpers';
 import { createNotification } from '../services/notificationService';
+import { getSocketServer } from '../services/socketRef';
 import { NotificationCategory } from '../types';
 
 export const getSlots = async (req: Request, res: Response): Promise<void> => {
@@ -68,6 +69,14 @@ export const createSlot = async (req: Request, res: Response): Promise<void> => 
     }
     if (end < start) {
       res.status(400).json({ success: false, message: 'Registration end date must be on or after start date' });
+      return;
+    }
+
+    // Reject registration windows entirely in the past
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (end < today) {
+      res.status(400).json({ success: false, message: 'Registration end date cannot be in the past' });
       return;
     }
 
@@ -140,6 +149,13 @@ export const registerForSlot = async (req: Request, res: Response): Promise<void
       student: student._id,
       slot: slot._id,
       course: slot.course,
+      status: 'pending',
+    });
+
+    getSocketServer()?.emit('courseRegistrationCreated', {
+      registrationId: reg._id.toString(),
+      courseId: slot.course.toString(),
+      studentId: student._id.toString(),
       status: 'pending',
     });
 
@@ -255,6 +271,13 @@ export const reviewRegistration = async (req: Request, res: Response): Promise<v
         category: NotificationCategory.COURSES,
       });
     }
+
+    getSocketServer()?.emit('courseRegistrationUpdated', {
+      registrationId: reg._id.toString(),
+      courseId: reg.course.toString(),
+      studentId: student?._id?.toString(),
+      status,
+    });
 
     res.json({ success: true, registration: reg });
   } catch (error) {

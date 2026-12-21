@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Timetable } from '../models';
 import { getStudentProfile, getFacultyProfile } from '../utils/profileHelpers';
+import { getSocketServer } from '../services/socketRef';
 
 const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const;
 
@@ -82,6 +83,7 @@ export const createTimetable = async (req: Request, res: Response): Promise<void
       ...req.body,
       createdBy: faculty?._id,
     });
+    getSocketServer()?.emit('timetableUpdated', { timetableId: timetable._id.toString(), action: 'created' });
     res.status(201).json({ success: true, timetable });
   } catch {
     res.status(500).json({ success: false, message: 'Failed to create timetable' });
@@ -91,6 +93,7 @@ export const createTimetable = async (req: Request, res: Response): Promise<void
 export const updateTimetable = async (req: Request, res: Response): Promise<void> => {
   try {
     const timetable = await Timetable.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    getSocketServer()?.emit('timetableUpdated', { timetableId: req.params.id, action: 'updated' });
     res.json({ success: true, timetable });
   } catch {
     res.status(500).json({ success: false, message: 'Failed' });
@@ -100,6 +103,7 @@ export const updateTimetable = async (req: Request, res: Response): Promise<void
 export const deleteTimetable = async (req: Request, res: Response): Promise<void> => {
   try {
     await Timetable.findByIdAndDelete(req.params.id);
+    getSocketServer()?.emit('timetableUpdated', { timetableId: req.params.id, action: 'deleted' });
     res.json({ success: true });
   } catch {
     res.status(500).json({ success: false, message: 'Failed' });
